@@ -8,6 +8,7 @@ import { ExplorePage } from "./features/explore/ExplorePage";
 import { HomePage } from "./features/home/HomePage";
 import { PromptMakerPage } from "./features/prompt-maker/PromptMakerPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
+import { ToolsPage } from "./features/tools/ToolsPage";
 
 // HashRouter keeps every page on one static link, so reloads work on any host.
 export function App() {
@@ -19,7 +20,9 @@ export function App() {
             <Routes>
               <Route element={<Layout />}>
                 <Route index element={<HomePage />} />
-                <Route path="prompt-maker" element={<PromptMakerPage />} />
+                <Route path="tools" element={<ToolsPage />} />
+                <Route path="tools/prompt-maker" element={<PromptMakerPage />} />
+                <Route path="prompt-maker" element={<Navigate to="/tools/prompt-maker" replace />} />
                 <Route path="learn" element={<LearnPage />} />
                 <Route path="learn/:courseId" element={<LearnPage />} />
                 <Route path="explore" element={<ExplorePage />} />

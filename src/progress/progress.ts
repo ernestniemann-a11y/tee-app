@@ -1,13 +1,13 @@
 import { BADGES, PROMPT_PRO_COUNT, STREAK_BADGE_DAYS, type BadgeId } from "./badges";
-import { levelOf, XP } from "./rules";
+import { labXp, levelOf, XP } from "./rules";
 
 /** Everything TEE remembers. It holds no names, text or anything else personal. */
 export interface Progress {
   xp: number;
   /** "course/lesson" */
   lessonsDone: string[];
-  /** "course/lesson/step", so a check-in only pays out once. */
-  stepsDone: string[];
+  /** Best lab score per lesson, 0 to 1, keyed "course/lesson". */
+  scores: Record<string, number>;
   promptsCopied: number;
   badges: BadgeId[];
   streak: number;
@@ -25,7 +25,7 @@ export interface Reward {
 export const emptyProgress: Progress = {
   xp: 0,
   lessonsDone: [],
-  stepsDone: [],
+  scores: {},
   promptsCopied: 0,
   badges: [],
   streak: 0,
@@ -69,16 +69,21 @@ function finish(before: Progress, after: Progress, earned: BadgeId[]): Update {
 
 const streakBadge = (p: Progress): BadgeId[] => (p.streak >= STREAK_BADGE_DAYS ? ["streak-3"] : []);
 
-export function answerCheckIn(p: Progress, stepKey: string, right: boolean): Update {
-  if (p.stepsDone.includes(stepKey)) return finish(p, p, []);
-  const xp = p.xp + (right ? XP.checkInRight : XP.checkInWrong);
-  return finish(p, { ...p, xp, stepsDone: [...p.stepsDone, stepKey] }, []);
-}
-
-export function finishLesson(p: Progress, lessonKey: string, courseLessonKeys: string[], today: string): Update {
+/**
+ * Finishing a lesson pays 50 XP the first time, plus the lab score.
+ * Replaying only pays for beating your best lab score, so XP can't be farmed.
+ */
+export function finishLesson(p: Progress, lessonKey: string, courseLessonKeys: string[], score: number, today: string): Update {
   const first = !p.lessonsDone.includes(lessonKey);
+  const best = p.scores[lessonKey] ?? 0;
+  const gain = (first ? XP.lessonFinished + labXp(score) : 0) + (first ? 0 : Math.max(0, labXp(score) - labXp(best)));
   const after = withActivity(
-    first ? { ...p, xp: p.xp + XP.lessonFinished, lessonsDone: [...p.lessonsDone, lessonKey] } : p,
+    {
+      ...p,
+      xp: p.xp + gain,
+      lessonsDone: first ? [...p.lessonsDone, lessonKey] : p.lessonsDone,
+      scores: { ...p.scores, [lessonKey]: Math.max(best, Math.min(1, Math.max(0, score))) },
+    },
     today,
   );
   const earned: BadgeId[] = ["first-lesson", ...streakBadge(after)];
@@ -107,10 +112,14 @@ export function parseProgress(raw: string | null): Progress {
   const strings = (v: unknown) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string"))] : []);
   const known = BADGES.map((b) => b.id);
   const lastDay = typeof s.lastDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDay) ? s.lastDay : "";
+  const scores: Record<string, number> = {};
+  if (typeof s.scores === "object" && s.scores !== null && !Array.isArray(s.scores))
+    for (const [key, value] of Object.entries(s.scores))
+      if (typeof value === "number" && value >= 0 && value <= 1) scores[key] = value;
   return {
     xp: count(s.xp),
     lessonsDone: strings(s.lessonsDone),
-    stepsDone: strings(s.stepsDone),
+    scores,
     promptsCopied: count(s.promptsCopied),
     badges: known.filter((id) => strings(s.badges).includes(id)),
     streak: lastDay ? count(s.streak) : 0,

@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router";
-import { CloseIcon } from "../../components/icons";
+import { Navigate, useParams } from "react-router";
+import { IdeaIcons } from "../../components/icons";
 import { useCelebrate } from "../../components/Toast";
-import { Bar } from "../../components/ui";
+import { lampButton, PageTitle, panel, raised, SkyTag } from "../../components/ui";
 import type { Reward } from "../../progress/progress";
+import { XP } from "../../progress/rules";
 import { progressActions, useProgress } from "../../progress/store";
-import { CheckIn } from "./checkins/CheckIn";
-import { courseLessonKeys, courses, lessonKey, lessonStatus, stepKey, type Course, type Lesson } from "./courses";
-import { Explainer } from "./Explainer";
-import { FeedbackBar } from "./FeedbackBar";
+import { ActivityView } from "./activities/ActivityView";
+import { courseLessonKeys, courses, lessonKey, lessonStatus, type Course, type Lesson } from "./courses";
 import { LessonComplete } from "./LessonComplete";
+import { LessonHeader } from "./LessonHeader";
+import { VideoSlot } from "./VideoSlot";
 
 export function LessonPage() {
   const { courseId, lessonId } = useParams();
@@ -20,54 +21,71 @@ export function LessonPage() {
   return <LessonPlayer key={lessonKey(course, lesson)} course={course} lesson={lesson} />;
 }
 
-/** Plays one lesson: the explainer, then each check-in, then the lesson complete screen. */
+export interface LabResult {
+  score: number;
+  summary: string;
+}
+
 function LessonPlayer({ course, lesson }: { course: Course; lesson: Lesson }) {
-  const { xp } = useProgress();
+  const progress = useProgress();
   const celebrate = useCelebrate();
-  const [at, setAt] = useState(0);
-  const [answer, setAnswer] = useState<{ right: boolean; gain: number } | null>(null);
-  const [earned, setEarned] = useState(0);
-  const [finished, setFinished] = useState<Reward | null>(null);
+  const [result, setResult] = useState<LabResult | null>(null);
+  const [finished, setFinished] = useState<{ reward: Reward; firstTime: boolean; result: LabResult } | null>(null);
+  const number = course.lessons.indexOf(lesson) + 1;
 
-  if (finished) return <LessonComplete course={course} lesson={lesson} earned={earned} badges={finished.badges} />;
+  if (finished) return <LessonComplete course={course} lesson={lesson} number={number} {...finished} />;
 
-  const total = lesson.steps.length + 1;
-  const step = at > 0 ? lesson.steps[at - 1] : undefined;
-
-  function onAnswer(right: boolean) {
-    if (!step || answer) return;
-    const reward = progressActions.answerCheckIn(stepKey(course, lesson, step), right);
-    celebrate(reward);
-    setAnswer({ right, gain: reward.xp });
-    setEarned((n) => n + reward.xp);
-  }
-
-  function onContinue() {
-    setAnswer(null);
-    if (at < lesson.steps.length) return setAt(at + 1);
-    const reward = progressActions.finishLesson(lessonKey(course, lesson), courseLessonKeys(course));
+  function finish() {
+    if (!result) return;
+    const key = lessonKey(course, lesson);
+    const firstTime = !progress.lessonsDone.includes(key);
+    const reward = progressActions.finishLesson(key, courseLessonKeys(course), result.score);
     celebrate(reward, { badges: false }); // badges get their own spot on the next screen
-    setEarned((n) => n + reward.xp);
-    setFinished(reward);
+    setFinished({ reward, firstTime, result });
   }
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-5 px-6 py-5 md:px-10">
-        <Link to="/learn" aria-label="Leave lesson" className="-ml-3 flex size-12 items-center justify-center">
-          <CloseIcon size={28} />
-        </Link>
-        <Bar value={at + (answer ? 1 : 0)} max={total} label={`Step ${at + 1} of ${total}`} className="h-5 flex-1" />
-        <span className="text-xl font-bold text-sky" data-testid="xp">
-          {xp} XP
-        </span>
-      </header>
-      {step ? (
-        <CheckIn key={step.id} step={step} answered={answer !== null} onAnswer={onAnswer} />
-      ) : (
-        <Explainer explainer={lesson.explainer} title={lesson.title} onDone={onContinue} />
-      )}
-      {step && answer && <FeedbackBar key={`${step.id}-feedback`} right={answer.right} gain={answer.gain} why={step.why} learnMore={step.learnMore} onContinue={onContinue} />}
+      <LessonHeader course={course} number={number} step={result ? 2 : 1} />
+      <main className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-[22px] px-6 pt-[22px] pb-8 md:px-8">
+        <PageTitle tab={lesson.title} className="text-[46px] leading-[1.05] tracking-[-0.02em]">
+          {lesson.title}
+        </PageTitle>
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <VideoSlot lesson={lesson} />
+          <section className={`${raised} flex flex-col gap-4 p-[22px]`}>
+            <h2 className="text-xl font-bold text-sky">Key ideas</h2>
+            {lesson.keyIdeas.map((idea, i) => {
+              const Icon = IdeaIcons[i % IdeaIcons.length]!;
+              return (
+                <div key={idea.term} className="flex gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-sky-tint text-sky">
+                    <Icon size={20} />
+                  </span>
+                  <p className="text-[17px] leading-normal">
+                    <b>{idea.term}</b> {idea.text}
+                  </p>
+                </div>
+              );
+            })}
+          </section>
+        </div>
+        <section aria-labelledby="lab" className={`${panel} flex flex-col gap-4 rounded-[18px] p-[22px]`}>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+            <h2 id="lab" className="text-[28px] font-bold">
+              Lab: {lesson.activity.title}
+            </h2>
+            <SkyTag>Up to {XP.labMax} XP</SkyTag>
+            <p className="basis-full text-[17px] text-soft">{lesson.activity.intro}</p>
+          </div>
+          <ActivityView activity={lesson.activity} onResult={setResult} />
+          {result && (
+            <button type="button" onClick={finish} className={`${lampButton} min-h-[60px] self-start px-9 text-[22px]`}>
+              Finish lesson
+            </button>
+          )}
+        </section>
+      </main>
     </div>
   );
 }

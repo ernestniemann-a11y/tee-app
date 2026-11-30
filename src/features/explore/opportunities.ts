@@ -32,3 +32,8 @@ export function findOpportunities(list: Opportunity[], type: OpportunityType | "
     return words.every((w) => text.includes(w));
   });
 }
+
+/** Soonest deadline first. Rolling ones go last. */
+export const byDeadline = (a: Opportunity, b: Opportunity) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999");
+
+export const SHORT: Record<OpportunityType, string> = { Career: "Job", Volunteering: "Vol", Internship: "Int" };

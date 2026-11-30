@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
-/* Every color in TEE. "lamp" is only for the next step, the open item or the right answer. */
+/* Every color in TEE. "lamp" (yellow) is only for the next step, the open item or the right answer.
+   Surfaces go ground < panel < raised; blue ("sky") marks progress, choices and icons. */
 @theme {
   --color-ground: #20242b;
   --color-panel: #2e343d;
+  --color-raised: #373e49;
+  --color-line: #3f4652;
+  --color-line-strong: #4a5260;
+  --color-sky-tint: #24425e;
   --color-edge: #8a96a8;
   --color-lamp: #ffe9a8;
   --color-sky: #7cc4ff;
@@ -11,6 +16,11 @@
   --color-wrong: #ffb0a6;
   --color-correct: #8fe8b4;
   --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --shadow-raised: 0 10px 30px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --shadow-bar: 0 6px 20px rgb(0 0 0 / 0.35);
+  --shadow-lamp: 0 0 40px rgb(255 233 168 / 0.12);
+  --shadow-glow: 0 0 18px rgb(124 196 255 / 0.45);
+  --shadow-button: 0 6px 16px rgb(0 0 0 / 0.25);
 }
 
 @layer base {
