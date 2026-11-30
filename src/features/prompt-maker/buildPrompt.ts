@@ -1,6 +1,6 @@
 import data from "../../data/prompts.json";
 
-export const { subjects, goals } = data;
+export const { subjects, goals, examples } = data;
 export type Subject = (typeof subjects)[number];
 export type Goal = (typeof goals)[number];
 

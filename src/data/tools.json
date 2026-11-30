@@ -1,0 +1,17 @@
+[
+  {
+    "id": "prompt-maker",
+    "name": "Prompt Maker",
+    "description": "Build a study prompt for any AI chat tool in 3 steps",
+    "path": "/tools/prompt-maker",
+    "status": "live",
+    "tags": ["7 subjects", "6 goals", "+5 XP per prompt"]
+  },
+  {
+    "id": "study-helper",
+    "name": "AI study helper",
+    "description": "Practice with AI right inside TEE, with guardrails so it helps you learn instead of doing the work for you.",
+    "status": "soon",
+    "tags": []
+  }
+]

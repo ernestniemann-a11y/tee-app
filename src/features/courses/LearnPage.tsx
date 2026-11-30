@@ -1,85 +1,114 @@
 import { Link, Navigate, useParams } from "react-router";
 import { CheckIcon, LockIcon } from "../../components/icons";
-import { Bar, darkButton, PageTitle } from "../../components/ui";
+import { darkButton, lit, PageTitle, panel, raised, Ring, Tag } from "../../components/ui";
 import type { Progress } from "../../progress/progress";
+import { labXp, XP } from "../../progress/rules";
 import { useProgress } from "../../progress/store";
-import { courses, doneCount, lessonPath, lessonStatus, type Course } from "./courses";
+import { courseMinutes, courses, doneCount, lessonKey, lessonPath, lessonStatus, type Course } from "./courses";
+import { VideoThumb } from "./VideoSlot";
 
 export function LearnPage() {
   const { courseId } = useParams();
   const progress = useProgress();
   // With a single course, skip the list: it would only be an extra tap.
   const course = courseId ? courses.find((c) => c.id === courseId) : courses.length === 1 ? courses[0] : undefined;
-  if (course) return <CoursePath course={course} progress={progress} />;
+  if (course) return <CoursePage course={course} progress={progress} />;
   if (courseId) return <Navigate to="/learn" replace />;
   return <CourseList progress={progress} />;
 }
 
-const CourseProgress = ({ course, progress }: { course: Course; progress: Progress }) => {
+function CourseHeader({ course, progress, title }: { course: Course; progress: Progress; title: "h1" | "link" }) {
   const done = doneCount(course, progress);
   const total = course.lessons.length;
   return (
     <>
-      <Bar value={done} max={total} label={`${done} of ${total} lessons done`} className="h-5 flex-[1_1_200px]" />
-      <span className="text-xl font-bold">
-        {done} of {total}
-      </span>
+      <Ring value={done} max={total} size={64} stroke={8} label={`${done} of ${total} lessons done`}>
+        <span className="text-[17px] font-bold">
+          {done}/{total}
+        </span>
+      </Ring>
+      <div className="flex-[1_1_300px]">
+        {title === "h1" ? <PageTitle tab="Learn">{course.title}</PageTitle> : <span className="text-[28px] font-bold">{course.title}</span>}
+        <p className="mt-1 text-[17px] text-soft">{course.summary}</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Tag className="bg-panel">{total} lessons</Tag>
+        <Tag className="bg-panel">About {courseMinutes(course)} min</Tag>
+        <Tag className="bg-panel">Video and lab in each</Tag>
+      </div>
     </>
   );
-};
+}
 
 function CourseList({ progress }: { progress: Progress }) {
   return (
-    <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col gap-3.5 px-6 pt-4 pb-6 md:px-10">
-      <PageTitle tab="Learn" className="mb-3.5 text-[42px] leading-[1.1]">
-        Pick a course
-      </PageTitle>
+    <main className="flex flex-1 flex-col gap-4 px-6 pt-5 pb-6 md:px-8">
+      <PageTitle tab="Learn">Pick a course</PageTitle>
       {courses.map((c) => (
-        <Link key={c.id} to={`/learn/${c.id}`} className="flex min-h-28 flex-wrap items-center gap-x-7 gap-y-2 rounded-[14px] border-2 border-edge bg-panel px-8 py-4 hover:border-white">
-          <span className="text-[28px] font-bold">{c.title}</span>
-          <CourseProgress course={c} progress={progress} />
+        <Link key={c.id} to={`/learn/${c.id}`} className={`${raised} flex flex-wrap items-center gap-x-6 gap-y-3 px-[22px] py-4 hover:border-edge`}>
+          <CourseHeader course={c} progress={progress} title="link" />
         </Link>
       ))}
     </main>
   );
 }
 
-function CoursePath({ course, progress }: { course: Course; progress: Progress }) {
-  const row = "flex min-h-[70px] items-center gap-5 rounded-[14px] border-2 border-edge px-7 py-3 text-2xl font-bold";
+function CoursePage({ course, progress }: { course: Course; progress: Progress }) {
   return (
-    <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col gap-3.5 px-6 pt-4 pb-6 md:px-10">
-      <div className="mb-1.5 flex flex-wrap items-center gap-x-7 gap-y-3">
-        <PageTitle tab="Learn">{course.title}</PageTitle>
-        <CourseProgress course={course} progress={progress} />
-      </div>
-      <ol className="flex max-h-[620px] flex-1 flex-col gap-3.5">
+    <main className="flex flex-1 flex-col gap-4 px-6 pt-5 pb-6 md:px-8">
+      <section className={`${raised} flex flex-wrap items-center gap-x-6 gap-y-3 px-[22px] py-4`}>
+        <CourseHeader course={course} progress={progress} title="h1" />
+      </section>
+      <ol className="grid flex-1 gap-4 md:grid-cols-2">
         {course.lessons.map((lesson, i) => {
           const status = lessonStatus(course, lesson, progress);
-          if (status === "current")
+          const n = i + 1;
+          const lab = `Lab: ${lesson.activity.title}`;
+          if (status === "done") {
+            const best = progress.scores[lessonKey(course, lesson)];
             return (
-              <li key={lesson.id} className="lit flex min-h-[140px] flex-[1_1_140px] flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-[14px] bg-lamp px-9 py-6 text-ground">
-                <h2 className="text-4xl leading-none font-bold tracking-[-0.02em] xl:text-[44px]">{lesson.title}</h2>
-                <Link to={lessonPath(course, lesson)} className={`${darkButton} min-h-[68px] px-11 text-2xl`}>
-                  {i === 0 ? "Start" : "Continue"}
+              <li key={lesson.id}>
+                <Link to={lessonPath(course, lesson)} className={`${panel} flex h-full gap-4 p-3.5 hover:border-edge`}>
+                  <span className="relative flex w-[180px] shrink-0 items-center justify-center rounded-xl bg-ground text-sky">
+                    <CheckIcon size={40} aria-label="Done" />
+                  </span>
+                  <span className="flex flex-col gap-1.5 py-1">
+                    <span className="text-[15px] font-bold text-sky">Lesson {n}, done</span>
+                    <span className="text-[23px] font-bold">{lesson.title}</span>
+                    <span className="text-[15px] text-soft">{lab}</span>
+                    <span className="mt-auto text-[15px] text-soft">
+                      {best !== undefined ? `Lab score ${labXp(best)} of ${XP.labMax}. ` : ""}Play again
+                    </span>
+                  </span>
                 </Link>
               </li>
             );
-          if (status === "done")
+          }
+          if (status === "current")
             return (
               <li key={lesson.id}>
-                <Link to={lessonPath(course, lesson)} className={`${row} bg-panel hover:border-white`}>
-                  <span className="flex text-sky">
-                    <CheckIcon size={34} aria-label="Done" />
+                <Link to={lessonPath(course, lesson)} className={`${lit} flex h-full gap-4 p-3.5`}>
+                  <VideoThumb minutes={lesson.minutes} state="play" className="min-h-[130px] w-[180px] shrink-0" />
+                  <span className="flex flex-col gap-1.5 py-1">
+                    <span className="text-[15px] font-bold">Lesson {n}, up next</span>
+                    <span className="text-[23px] font-bold">{lesson.title}</span>
+                    <span className="text-[15px]">{lab}</span>
+                    <span className={`${darkButton} mt-auto min-h-12 self-start px-6 text-lg`}>{n === 1 && !progress.lessonsDone.length ? "Start" : "Continue"}</span>
                   </span>
-                  <span className="flex-1">{lesson.title}</span>
-                  <span className="text-lg font-normal text-soft">Play again</span>
                 </Link>
               </li>
             );
           return (
-            <li key={lesson.id} className={`${row} border-dashed text-soft`}>
-              <LockIcon size={32} aria-label="Locked" />
-              {lesson.title}
+            <li key={lesson.id} className="flex h-full gap-4 rounded-2xl border-2 border-dashed border-edge p-3.5 text-soft">
+              <span className="flex w-[180px] shrink-0 items-center justify-center rounded-xl bg-panel">
+                <LockIcon size={34} aria-label="Locked" />
+              </span>
+              <span className="flex flex-col gap-1.5 py-1">
+                <span className="text-[15px] font-bold">Lesson {n}, locked</span>
+                <span className="text-[23px] font-bold text-white">{lesson.title}</span>
+                <span className="text-[15px]">{lab}</span>
+                <span className="mt-auto text-[15px]">Finish lesson {n - 1} to unlock</span>
+              </span>
             </li>
           );
         })}

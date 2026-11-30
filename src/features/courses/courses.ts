@@ -1,63 +1,62 @@
 import data from "../../data/courses.json";
 import type { Progress } from "../../progress/progress";
 
-interface StepBase {
-  id: string;
-  /** One line shown after answering. */
-  why: string;
-  learnMore: string;
+export interface SpotTheAiActivity {
+  type: "spotTheAi";
+  title: string;
+  intro: string;
+  items: { name: string; icon: string; ai: boolean; why: string }[];
 }
-export interface TapStep extends StepBase {
-  type: "tap";
+export interface TrainSorterActivity {
+  type: "trainSorter";
+  title: string;
+  intro: string;
+  /** Names for round creatures, then spiky ones. */
+  labels: [string, string];
+  train: Shape[];
+  test: Shape[];
+}
+export type Shape = "round" | "spiky";
+export interface NextWordActivity {
+  type: "nextWord";
+  title: string;
+  intro: string;
+  start: string;
+  /** Each round lists likely next words. `p` is a percent. */
+  rounds: { word: string; p: number }[][];
+  challenge: { question: string; options: string[]; answer: number; explain: string };
+}
+export interface FactCheckActivity {
+  type: "factCheck";
+  title: string;
+  intro: string;
   question: string;
-  options: string[];
-  answer: number;
+  claims: { text: string; real: boolean; why: string }[];
 }
-export interface ThisOrThatStep extends StepBase {
-  type: "thisOrThat";
-  question: string;
-  options: string[];
-  answer: number;
-}
-export interface SortStep extends StepBase {
-  type: "sort";
-  question: string;
-  buckets: string[];
-  items: { text: string; bucket: number }[];
-}
-export interface TrueFalseStep extends StepBase {
-  type: "trueFalse";
-  statement: string;
-  answer: boolean;
-}
-export type Step = TapStep | ThisOrThatStep | SortStep | TrueFalseStep;
+export type Activity = SpotTheAiActivity | TrainSorterActivity | NextWordActivity | FactCheckActivity;
 
-/** A card draws either `words` or `shapes`. With neither, it shows "Animation coming soon". */
-export interface ExplainerCard {
-  text: string;
-  words?: string[];
-  /** Rows of: o circle, s square, ? unknown circle, v down arrow, . gap */
-  shapes?: string[];
-}
 export interface Lesson {
   id: string;
   title: string;
-  /** Add `video` (a file in /public) to replace the cards with a real animation. */
-  explainer: { video?: string; cards: ExplainerCard[] };
-  steps: Step[];
+  minutes: number;
+  /** A file in /public, like "./videos/how-ai-learns.mp4". Leave it out to show "Video coming soon". */
+  video?: string;
+  keyIdeas: { term: string; text: string }[];
+  activity: Activity;
 }
 export interface Course {
   id: string;
   title: string;
+  summary: string;
   lessons: Lesson[];
 }
 
 export const courses = data as unknown as Course[];
 
 export const lessonKey = (course: Course, lesson: Lesson) => `${course.id}/${lesson.id}`;
-export const stepKey = (course: Course, lesson: Lesson, step: Step) => `${lessonKey(course, lesson)}/${step.id}`;
 export const courseLessonKeys = (course: Course) => course.lessons.map((l) => lessonKey(course, l));
 export const lessonPath = (course: Course, lesson: Lesson) => `/learn/${course.id}/${lesson.id}`;
+export const courseMinutes = (course: Course) => course.lessons.reduce((sum, l) => sum + l.minutes, 0);
 
 export const doneCount = (course: Course, p: Progress) => courseLessonKeys(course).filter((k) => p.lessonsDone.includes(k)).length;
 
@@ -69,9 +68,10 @@ export function lessonStatus(course: Course, lesson: Lesson, p: Progress): Lesso
 }
 
 /** Where "Continue" goes: the first unfinished lesson, preferring a course already started. */
-export function nextLesson(p: Progress, list = courses): { course: Course; lesson: Lesson } | null {
+export function nextLesson(p: Progress, list = courses): { course: Course; lesson: Lesson; number: number } | null {
   const open = list.filter((c) => doneCount(c, p) < c.lessons.length);
   const course = open.find((c) => doneCount(c, p) > 0) ?? open[0];
-  const lesson = course?.lessons.find((l) => lessonStatus(course, l, p) === "current");
-  return course && lesson ? { course, lesson } : null;
+  const index = course ? course.lessons.findIndex((l) => lessonStatus(course, l, p) === "current") : -1;
+  const lesson = course?.lessons[index];
+  return course && lesson ? { course, lesson, number: index + 1 } : null;
 }

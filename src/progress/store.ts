@@ -42,9 +42,8 @@ function apply({ progress, reward }: Update): Reward {
 
 /** What features call. Each returns what the student just earned. */
 export const progressActions = {
-  answerCheckIn: (stepKey: string, right: boolean) => apply(rules.answerCheckIn(state, stepKey, right)),
-  finishLesson: (lessonKey: string, courseLessonKeys: string[]) =>
-    apply(rules.finishLesson(state, lessonKey, courseLessonKeys, localDay())),
+  finishLesson: (lessonKey: string, courseLessonKeys: string[], score: number) =>
+    apply(rules.finishLesson(state, lessonKey, courseLessonKeys, score, localDay())),
   copyPrompt: () => apply(rules.copyPrompt(state, localDay())),
   reset: () => set(emptyProgress),
 };
