@@ -49,8 +49,8 @@ export function PromptMakerPage() {
     };
 
   return (
-    <main className="flex flex-1 flex-wrap gap-6 px-6 pt-4 pb-6 md:px-8">
-      <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3">
+    <main className="flex flex-1 flex-wrap gap-6 px-6 pt-3 pb-5 md:px-8">
+      <div className="flex min-w-0 flex-[3_1_560px] flex-col gap-2.5">
         <div className="flex flex-col gap-0.5">
           <Link to="/tools" className="self-start text-base font-bold text-sky underline-offset-4 hover:underline">
             Tools <span aria-hidden>/</span> Prompt Maker
@@ -74,15 +74,23 @@ export function PromptMakerPage() {
             </Chip>
           ))}
         </Step>
-        <section className={`${panel} flex flex-col gap-2.5 px-4 py-3.5`}>
-          <div className="flex flex-wrap items-center gap-x-3.5">
+        <section className={`${panel} flex flex-col gap-2 px-4 py-3`}>
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
             <h2 className="flex items-center gap-2.5 text-lg font-bold">
               <Number n={3} />
               <label htmlFor="topic">Topic</label>
             </h2>
-            <p id="topic-error" role="alert" className="text-base font-bold text-wrong">
+            <p id="topic-error" role="alert" className="text-base font-bold text-wrong empty:hidden">
               {status.kind === "needsTopic" && "Type a topic first"}
             </p>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <span className="text-[15px] text-soft">Try:</span>
+              {examples.map((x) => (
+                <button key={x} type="button" onClick={() => changed(setTopic)(x)} className="min-h-[34px] rounded-full bg-raised px-3 text-[15px] font-bold text-sky hover:bg-sky-tint">
+                  {x}
+                </button>
+              ))}
+            </div>
           </div>
           <input
             ref={input}
@@ -98,17 +106,9 @@ export function PromptMakerPage() {
             aria-describedby="topic-error"
             className="h-[52px] w-full rounded-lg border-2 border-edge bg-raised px-3.5 text-[19px] font-bold aria-invalid:border-wrong"
           />
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[15px] text-soft">Try:</span>
-            {examples.map((x) => (
-              <button key={x} type="button" onClick={() => changed(setTopic)(x)} className="min-h-[34px] rounded-full bg-raised px-3 text-[15px] font-bold text-sky hover:bg-sky-tint">
-                {x}
-              </button>
-            ))}
-          </div>
         </section>
       </div>
-      <section aria-label="Your prompt" className={`${lit} flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-5 p-[30px]`}>
+      <section aria-label="Your prompt" className={`${lit} flex min-w-0 flex-[2_1_380px] flex-col justify-between gap-5 p-7`}>
         <div className="flex flex-col gap-3">
           <p className="text-base font-bold">Your prompt</p>
           <p data-testid="prompt" className="text-2xl leading-[1.42] break-words">
@@ -147,7 +147,7 @@ const Number = ({ n }: { n: number }) => (
 
 function Step({ number, label, children }: { number: number; label: string; children: ReactNode }) {
   return (
-    <fieldset className={`${panel} flex flex-col gap-2.5 px-4 py-3.5`}>
+    <fieldset className={`${panel} flex flex-col gap-2 px-4 py-3`}>
       <legend className="sr-only">{label}</legend>
       <h2 aria-hidden className="flex items-center gap-2.5 text-lg font-bold">
         <Number n={number} />

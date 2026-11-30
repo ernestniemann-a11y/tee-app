@@ -2,9 +2,9 @@
 
 TEE (Technology Education Exploration) is a website that gets high schoolers to spend time learning AI.
 
-- **T, Prompt Maker:** build a study prompt in 3 taps.
-- **E, Learn:** short, game-like AI lessons with XP, levels, badges and streaks.
-- **E, Explore:** careers, volunteering and internships.
+- **T, Technology:** Tools, starting with Prompt Maker, which builds a study prompt in 3 steps.
+- **E, Education:** AI lessons. Each one is a video, three key ideas, and one hands-on lab, with XP, levels, badges and streaks.
+- **E, Exploration:** jobs, volunteering and internships.
 
 It's built for school computers. There are no logins, no tracking and no server. Progress is saved only in the browser.
 
@@ -28,13 +28,16 @@ You don't need to touch code for these:
 
 | To change | Edit |
 | --- | --- |
-| Subjects, goals and prompt wording | `src/data/prompts.json` |
-| Courses, lessons and check-ins | `src/data/courses.json` |
+| Subjects, goals, prompt wording and example topics | `src/data/prompts.json` |
+| The Tools page | `src/data/tools.json` |
+| Courses, lessons, key ideas and labs | `src/data/courses.json` |
 | Opportunities | `src/data/opportunities.json` |
 
 Run `npm test` after editing. It catches mistakes like a missing answer.
 
-**Lessons.** Check-in types are `tap`, `thisOrThat`, `sort` and `trueFalse`. Answers count from 0. Explainer cards draw `words`, or `shapes` (`o` circle, `s` square, `?` unknown, `v` arrow, `.` gap). A card with neither says "Animation coming soon". To use a real video, put the file in `public/` and add `"video": "./name.mp4"` to the lesson's `explainer`.
+**Lessons.** Each lesson has `minutes`, three `keyIdeas`, and one `activity` (the lab). Lab types are `spotTheAi`, `trainSorter`, `nextWord` and `factCheck`. Look at the existing lessons for their fields. Answers count from 0.
+
+**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the file in `public/videos/` and add `"video": "./videos/name.mp4"` to that lesson.
 
 **Opportunities.** All the listings are made-up samples. When you add a real one, use its real link and set `"sample": false`. Use `"deadline": null` for rolling.
 

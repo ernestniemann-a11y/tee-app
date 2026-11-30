@@ -17,8 +17,8 @@ export function HomePage() {
   const isNew = progress.lessonsDone.length === 0 && progress.promptsCopied === 0;
   const first = courses[0];
   return (
-    <main className="flex flex-1 flex-col gap-[18px] px-6 pt-5 pb-7 md:px-8">
-      <section className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5 rounded-[14px] bg-sky-tint px-5 py-3">
+    <main className="flex flex-1 flex-col gap-3.5 px-6 pt-4 pb-5 md:px-8">
+      <section className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5 rounded-[14px] bg-sky-tint px-5 py-2.5">
         <span className="text-sky">
           <InfoIcon size={24} />
         </span>
@@ -29,15 +29,15 @@ export function HomePage() {
           </Link>
         )}
       </section>
-      <div className="grid flex-1 gap-[18px] lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid flex-1 gap-3.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         {next ? (
-          <section className={`${lit} flex flex-wrap items-center gap-x-7 gap-y-6 p-6`}>
-            <VideoThumb minutes={next.lesson.minutes} state="play" className="h-[190px] flex-[0_0_300px]" />
+          <section className={`${lit} flex flex-wrap items-center gap-x-7 gap-y-5 p-5`}>
+            <VideoThumb minutes={next.lesson.minutes} state="play" className="h-[170px] flex-[0_0_280px]" />
             <div className="flex flex-[1_1_280px] flex-col gap-3.5">
               <p className="text-[17px] font-bold">
                 Up next in {next.course.title}, lesson {next.number} of {next.course.lessons.length}
               </p>
-              <PageTitle tab="Home" className="text-[56px] leading-none tracking-[-0.02em]">
+              <PageTitle tab="Home" className="text-[52px] leading-none tracking-[-0.02em]">
                 {next.lesson.title}
               </PageTitle>
               <div className="flex flex-wrap gap-2">
@@ -62,7 +62,7 @@ export function HomePage() {
         )}
         <Stats progress={progress} />
       </div>
-      <div className="grid gap-[18px] md:grid-cols-3">
+      <div className="grid gap-3.5 md:grid-cols-3">
         <PillarCard index={0} text="AI tools that help you study. Start with Prompt Maker.">
           {tools.map((t) => (
             <Tag key={t.id}>{t.status === "live" ? t.name : `${t.name}: soon`}</Tag>
@@ -101,7 +101,7 @@ function exploreLine() {
 function PillarCard({ index, text, children }: { index: number; text: string; children: React.ReactNode }) {
   const p = PILLARS[index]!;
   return (
-    <Link to={p.to} className={`${panel} flex flex-col gap-2.5 px-5 py-[18px] hover:border-edge`}>
+    <Link to={p.to} className={`${panel} flex flex-col gap-2 px-5 py-3.5 hover:border-edge`}>
       <span className="flex items-center gap-3">
         <LetterTile letter={p.letter} />
         <span className="flex flex-col">
@@ -120,7 +120,7 @@ function Stats({ progress }: { progress: Progress }) {
   const level = levelOf(xp);
   const streak = currentStreak(progress, localDay());
   return (
-    <section aria-label="Your progress" className={`${raised} flex flex-col justify-between gap-3.5 p-[22px]`}>
+    <section aria-label="Your progress" className={`${raised} flex flex-col justify-between gap-3 p-5`}>
       <div className="flex items-center gap-[18px]">
         <Ring value={xpIntoLevel(xp)} max={XP_PER_LEVEL} size={104} stroke={11} label={`Level ${level}, ${xpIntoLevel(xp)} of ${XP_PER_LEVEL} XP to the next level`}>
           <span className="text-[26px] font-bold">{level}</span>
