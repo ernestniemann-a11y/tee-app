@@ -32,7 +32,7 @@ export function HomePage() {
       <div className="grid flex-1 gap-3.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         {next ? (
           <section className={`${lit} flex flex-wrap items-center gap-x-7 gap-y-5 p-5`}>
-            <VideoThumb minutes={next.lesson.minutes} state="play" className="h-[170px] flex-[0_0_280px]" />
+            <VideoThumb minutes={next.lesson.minutes} poster={next.lesson.video?.poster} state="play" className="h-[170px] flex-[0_0_280px]" />
             <div className="flex flex-[1_1_280px] flex-col gap-3.5">
               <p className="text-[17px] font-bold">
                 Up next in {next.course.title}, lesson {next.number} of {next.course.lessons.length}

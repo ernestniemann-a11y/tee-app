@@ -30,6 +30,7 @@ function LessonPlayer({ course, lesson }: { course: Course; lesson: Lesson }) {
   const progress = useProgress();
   const celebrate = useCelebrate();
   const [result, setResult] = useState<LabResult | null>(null);
+  const [watched, setWatched] = useState(false);
   const [finished, setFinished] = useState<{ reward: Reward; firstTime: boolean; result: LabResult } | null>(null);
   const number = course.lessons.indexOf(lesson) + 1;
 
@@ -46,13 +47,13 @@ function LessonPlayer({ course, lesson }: { course: Course; lesson: Lesson }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <LessonHeader course={course} number={number} step={result ? 2 : 1} />
+      <LessonHeader course={course} number={number} step={result ? 2 : watched || !lesson.video ? 1 : 0} />
       <main className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-[22px] px-6 pt-[22px] pb-8 md:px-8">
         <PageTitle tab={lesson.title} className="text-[46px] leading-[1.05] tracking-[-0.02em]">
           {lesson.title}
         </PageTitle>
         <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <VideoSlot lesson={lesson} />
+          <VideoSlot lesson={lesson} onWatched={() => setWatched(true)} />
           <section className={`${raised} flex flex-col gap-4 p-[22px]`}>
             <h2 className="text-xl font-bold text-sky">Key ideas</h2>
             {lesson.keyIdeas.map((idea, i) => {

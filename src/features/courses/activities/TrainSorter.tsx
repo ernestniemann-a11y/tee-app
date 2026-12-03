@@ -66,7 +66,7 @@ export function TrainSorter({ activity, onResult }: LabProps<TrainSorterActivity
                     aria-pressed={on}
                     disabled={tested}
                     onClick={() => {
-                      setLabels(labels.map((l, j) => (j === i ? name : l)));
+                      setLabels((prev) => prev.map((l, j) => (j === i ? name : l)));
                       setTried(false);
                     }}
                     className={`min-h-11 rounded-lg border-2 text-[15px] font-bold ${on ? "border-sky bg-sky text-ground" : "border-edge bg-raised enabled:hover:border-white"}`}

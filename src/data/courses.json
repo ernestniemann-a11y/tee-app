@@ -8,24 +8,37 @@
         "id": "what-is-ai-really",
         "title": "What is AI, really?",
         "minutes": 7,
+        "video": {
+          "src": "./videos/what-is-ai.mp4",
+          "poster": "./videos/what-is-ai.jpg",
+          "transcript": [
+            "For decades, programmers wrote every rule by hand: if this happens, do that.",
+            "Most AI today uses machine learning, which works the other way: show the computer examples with the right answers, and it figures out the rules.",
+            "What it learns is called a model. Show it a new photo, and it can say what's in it.",
+            "Some models learn one job, like unlocking your phone. Others learn from so much text that they can help with all kinds of tasks, like AI chatbots.",
+            "Either way, the AI learned its rules from examples instead of being told them."
+          ]
+        },
         "keyIdeas": [
-          { "term": "AI", "text": "is software that learns patterns from examples instead of only following rules a person wrote." },
-          { "term": "Rule-based software", "text": "does exactly what its code says, every time, like a calculator." },
-          { "term": "Everyday AI", "text": "is already on your phone: face unlock, autocorrect, and the apps that pick what you see next." }
+          { "term": "Rule-based software", "text": "does exactly what a programmer wrote: if this happens, do that. A calculator works this way, and it never learns." },
+          { "term": "Machine learning", "text": "means showing a computer examples with the right answers so it figures out the rules itself. Most AI today works this way." },
+          { "term": "A model", "text": "is what the computer learns. Some do one job, like face unlock. Others learned from so much text that they can help with all kinds of tasks, like AI chatbots." }
         ],
         "activity": {
           "type": "spotTheAi",
           "title": "Spot the AI",
-          "intro": "Tap every feature on this phone that uses AI. Here, AI means it learned from examples instead of following rules a person wrote.",
+          "intro": "Tap every feature on this phone that uses AI: software that learned its rules from examples instead of being told them. Then check your picks.",
           "items": [
-            { "name": "Face unlock", "icon": "ID", "ai": true, "why": "It learned what your face looks like from photos of it." },
-            { "name": "Calculator", "icon": "+-", "ai": false, "why": "It follows exact math rules a person wrote." },
-            { "name": "Photo search", "icon": "Pic", "ai": true, "why": "It learned to recognize dogs, beaches and more from labeled pictures." },
-            { "name": "Alarm clock", "icon": "7:00", "ai": false, "why": "It rings at the time you set. No learning." },
-            { "name": "Autocorrect", "icon": "Abc", "ai": true, "why": "It learned which words people usually mean from huge amounts of text." },
-            { "name": "Music picks", "icon": "Mus", "ai": true, "why": "It learns your taste from what you play and skip." },
+            { "name": "Face unlock", "icon": "ID", "ai": true, "why": "One job. Its model learned what your face looks like from photos of it." },
+            { "name": "Calculator", "icon": "+-", "ai": false, "why": "A programmer wrote the math rules. It never learns." },
+            { "name": "Photo search", "icon": "Pic", "ai": true, "why": "One job. It learned to spot dogs, beaches and more from millions of labeled photos." },
+            { "name": "Alarm clock", "icon": "7:00", "ai": false, "why": "If it's the time you set, ring. A rule, no learning." },
+            { "name": "Chatbot", "icon": "Hi", "ai": true, "why": "Many tasks. It learned from so much text that it can explain, translate, summarize and write." },
+            { "name": "Autocorrect", "icon": "Abc", "ai": true, "why": "One job. It learned which word you probably meant from huge amounts of typing." },
+            { "name": "Battery level", "icon": "%", "ai": false, "why": "It reads the battery and shows the number. No examples, no learning." },
+            { "name": "Music picks", "icon": "Mus", "ai": true, "why": "One job. It learns your taste from what you and millions of others play and skip." },
             { "name": "Flashlight", "icon": "On", "ai": false, "why": "It just turns a light on." },
-            { "name": "Spam filter", "icon": "@", "ai": true, "why": "It learned from millions of emails people marked as spam." }
+            { "name": "Spam filter", "icon": "@", "ai": true, "why": "One job. It learned from millions of emails that people marked as spam." }
           ]
         }
       },

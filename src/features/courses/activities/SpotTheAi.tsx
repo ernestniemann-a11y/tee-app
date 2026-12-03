@@ -34,7 +34,7 @@ export function SpotTheAi({ activity, onResult }: LabProps<SpotTheAiActivity>) {
               type="button"
               aria-pressed={on}
               disabled={checked}
-              onClick={() => setPicked(picked.map((p, j) => (j === i ? !p : p)))}
+              onClick={() => setPicked((prev) => prev.map((p, j) => (j === i ? !p : p)))}
               className={`flex min-h-[116px] flex-col items-center justify-center gap-1.5 rounded-[18px] border-[3px] bg-panel p-2.5 text-base leading-tight font-bold ${look}`}
             >
               <span aria-hidden className="flex size-10 items-center justify-center rounded-xl bg-ground text-[15px] text-sky">
