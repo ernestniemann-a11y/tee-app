@@ -1,0 +1,7 @@
+# Video source files and renders stay local; the site only needs public/videos.
+video/
+node_modules/
+dist/
+.claude/
+.env*
+.vercel/

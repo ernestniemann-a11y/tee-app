@@ -8,6 +8,10 @@ TEE (Technology Education Exploration) is a website that gets high schoolers to 
 
 It's built for school computers. There are no logins, no tracking and no server. Progress is saved only in the browser.
 
+**Live site:** https://teeapp.vercel.app shows a "Coming soon" page (from `landing/index.html`). The app itself is at `/live`, which search engines are told not to list. This keeps the early version out of sight, but it isn't a password, so anyone with the link can open it.
+
+It's hosted on Vercel. Anything merged into `main` goes live on its own, and every pull request gets its own preview link (Vercel posts it on the pull request).
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20.19 or newer.
@@ -20,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Then open the link it prints. Other commands: `npm test` checks the rules and content, and `npm run build` makes the final site in `dist/`.
+Then open the link it prints. Other commands: `npm test` checks the rules and content, and `npm run build` makes the final site in `dist/` (the Coming soon page at the top, the app in `dist/live/`).
 
 ## Change the content
 
