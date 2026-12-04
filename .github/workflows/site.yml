@@ -1,5 +1,7 @@
 name: Site
 
+# Checks every pull request and push to main. Vercel builds and hosts the site:
+# main goes live at https://teeapp.vercel.app and each pull request gets a preview link.
 on:
   pull_request:
   push:
@@ -20,24 +22,3 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  # Puts the site online. Needs Settings > Pages > Source set to "GitHub Actions".
-  deploy:
-    if: github.event_name == 'push'
-    needs: check
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
