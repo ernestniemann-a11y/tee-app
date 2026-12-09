@@ -14,25 +14,27 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## Blockers
 
-- **`docs/PLAN.md` is waiting for the user's approval.** No rebuild work starts before that. The file is not committed yet.
-- Uploads from this computer are slow and can fail for files of about 5 MB. See "Commands and gotchas".
+- None. Waiting on the user only for: the Prompt Maker mockup approval (once drawn) and two small readings of the module list (see `docs/PLAN.md`, "What the user needs to decide").
 
 ## Next steps
 
-1. Get the user's answer on the plan and on the course catalog inside it.
-2. Commit `docs/PLAN.md` once approved.
-3. Phase 0 of the plan: make the `rebuild` branch from `main`, empty the content, split the tests and the course files.
-4. Draw the Prompt Maker v2 mockup for approval before building it.
+1. Phase 0: split `src/features/content.test.ts` into one test file per feature, and split the course data into one file per module.
+2. Build the module structure: 3 modules, 10 lessons, lesson 1 unchanged, lessons 2 to 10 shown as "coming soon".
+3. Draw the Prompt Maker v2 mockup for approval, then build it.
+4. Write lesson outlines for the user to check, starting with lesson 2.
+5. Merge the Exploration branch when that chat reports it is ready.
 
 ## In progress
 
-- **Lesson 1 video going live.** The `lesson-videos` branch was pushed on 2026-12-09 after the connection improved. It holds the video commit (`46722e7`) and the project notes. Next: pull request into `main`, checks, merge, then confirm the video plays at `https://teeapp.vercel.app/live/#/learn/what-is-ai/what-is-ai-really`. The user asked for the video on `/live`, so this merge has their go-ahead.
+- **Rebuild on the `rebuild` branch**, following `docs/PLAN.md` (approved 2026-12-09).
+- **Exploration runs in its own chat**, started 2026-12-09, on its own branch cut from `rebuild`. It owns `src/features/explore/`, `src/data/opportunities.json` and `docs/EXPLORE.md`. It must not edit `docs/STATE.md`, `docs/PLAN.md`, `src/features/home/HomePage.tsx` or anything under `src/features/courses/` or `src/features/prompt-maker/`. `HomePage.tsx` imports `deadlineLabel`, `opportunities` and `TYPES` from `src/features/explore/opportunities.ts`, so those must keep working.
 
 ## Done
 
 - **Hosting moved from GitHub Pages to Vercel** (pull request #3, merged into `main` on 2026-12-03, commit `57d0d88`).
 - **Coming soon page:** `https://teeapp.vercel.app` shows "TEE is coming soon". The app is at `https://teeapp.vercel.app/live`.
 - **GitHub Pages turned off** on 2026-12-03. The old `github.io` address now returns "not found".
+- **Lesson 1 video is live** (pull request #4, merged into `main` on 2026-12-09, commit `27446a7`). Checked on the live site: it plays in lesson 1 under `/live`. The same pull request added `CLAUDE.md` and `docs/STATE.md` to `main`.
 - **QR code** for `https://teeapp.vercel.app`: `teeapp-qr.png` and `teeapp-qr.svg` in the repo root, black on a transparent background. They are not committed.
 
 ## Decisions and why
@@ -51,18 +53,23 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 | Rebuild happens on a `rebuild` branch; `/live` keeps the current version until a rebuilt part is ready | Nothing half-finished shows on the live site. Each pull request gets a Vercel preview link. |
 | Prompt Maker stays without live AI | The site rules in `README.md`: no server, no tracking, everything from data files. v2 gets its detail from better questions and wording. |
 | Split tests per feature and courses per file before the rebuild | So subagents can work at the same time without touching the same files. |
+| Education is 3 modules with 10 lessons numbered straight through | The user's format, given on 2026-12-09. It replaces the five-course idea. Lesson 1 stays unchanged because the user said it already matches. |
+| A module is a "course" in the code; module 1 keeps the id `what-is-ai` | Lesson 1's link and saved progress keep working, and the code changes stay small. |
+| Lessons 4 and 5 sit in module 1, named "Understanding AI" | The user's list had an unnamed "Module 2" heading above them and no name for module 1. This is the lead's reading and the user can change it. |
+| Exploration is built in a separate chat and branch | The user asked for it so both can move at once. |
 
 ## Branches and pull requests
 
 | Branch | Where | Status |
 | --- | --- | --- |
-| `main` | GitHub and local | At `57d0d88`. This is what Vercel publishes. |
-| `lesson-videos` | GitHub and local | Pushed on 2026-12-09. Video commit `46722e7` plus the project notes. Going into `main` by pull request. |
-| `lesson-1-video` | Local only | At `93ca32a`. The original video commit, made before the `/live` change. It is checked out in another session's temporary worktree. `lesson-videos` replaces it, so don't push it. |
+| `main` | GitHub and local | At `27446a7`. This is what Vercel publishes. |
+| `lesson-videos` | GitHub and local | Merged as pull request #4. |
+| `lesson-1-video` | Local only | At `93ca32a`. The original video commit. It is checked out in another session's temporary worktree. Pull request #4 replaced it, so don't push it. |
+| `rebuild` | Local only | Made from `main` on 2026-12-09 for the rebuild in `docs/PLAN.md`. Currently checked out. |
 | `vercel-hosting` | GitHub and local | Merged as pull request #3. |
 | `ui-v2`, `tee-mvp` | GitHub and local | Merged as pull requests #2 and #1. |
 
-No pull requests are open. #1, #2 and #3 are all merged.
+No pull requests are open. #1, #2, #3 and #4 are all merged.
 
 ## Commands and gotchas
 
