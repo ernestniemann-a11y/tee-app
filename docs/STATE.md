@@ -1,39 +1,32 @@
 # TEE: current state
 
-Last updated: 2026-12-07
+Last updated: 2026-12-09
 
 ## Current goal
 
-Get the lesson 1 video onto the site at `/live`. It's fine that the final narration audio isn't done yet.
+Rebuild TEE's content, following `docs/PLAN.md`:
 
-## Blocker
+1. Clear out the current Prompt Maker wording, the 4 lessons and the 10 sample listings.
+2. Build Prompt Maker v2, based on the student's exact class.
+3. Set up the Education structure (course catalog, lesson format, data files, lab types).
+4. Fill Exploration with real listings from links and screenshots the user sends.
+5. Carry on writing lessons.
 
-**The `lesson-videos` branch can't be pushed from this connection.**
+## Blockers
 
-- Upload speed measured at about 78 KB/s. The 5.3 MB video needs over a minute, and GitHub drops the push after about 20 seconds (`HTTP 408`).
-- 4 push attempts failed: plain push, `http.postBuffer` at 150 MB, HTTP/1.1 with `http.postBuffer` at 500 MB, and one more retry.
-- Shrinking the video didn't help. A 720p copy made with `avconvert --preset Preset1280x720` came out larger (15.3 MB against 5.3 MB). It would need to be under about 1.5 MB to fit in 20 seconds.
-- SSH is not an option yet: there is no `~/.ssh` folder, and the `gh` login lacks the `admin:public_key` scope. `ffmpeg` is not installed.
-- **Waiting for:** faster Wi-Fi (home or school).
+- **`docs/PLAN.md` is waiting for the user's approval.** No rebuild work starts before that. The file is not committed yet.
+- Uploads from this computer are slow and can fail for files of about 5 MB. See "Commands and gotchas".
 
 ## Next steps
 
-Once on a faster connection:
-
-1. `git push -u origin lesson-videos`
-2. Open a pull request into `main` titled "Add the What is AI video to lesson 1".
-3. Wait for the checks (`check` and `Vercel`) to pass.
-4. Merge it when the user says so. Vercel then publishes `main` on its own.
-5. Check that the video plays at `https://teeapp.vercel.app/live/#/learn/what-is-ai/what-is-ai-really`.
+1. Get the user's answer on the plan and on the course catalog inside it.
+2. Commit `docs/PLAN.md` once approved.
+3. Phase 0 of the plan: make the `rebuild` branch from `main`, empty the content, split the tests and the course files.
+4. Draw the Prompt Maker v2 mockup for approval before building it.
 
 ## In progress
 
-- **`lesson-videos` branch** (made from `main`, local only; the video commit is `46722e7`, with one more commit for the project notes):
-  - Lesson 1 ("What is AI, really?") gets its 41-second video, a poster and a transcript: `public/videos/what-is-ai.mp4`, `public/videos/what-is-ai.jpg`, and a `video` entry in `src/data/courses.json`.
-  - The Watch step moves to Lab when the video ends. Key ideas and the Spot the AI lab were reworded to match the video.
-  - Checked locally: `npm test` passes (24 tests), `npm run build` passes, and the video loads and plays under `/live` on a local build.
-  - This is the only lesson video that exists so far. Lessons 2 to 4 still show "Video coming soon".
-- **`CLAUDE.md` and `docs/STATE.md`** were written on 2026-12-07 and committed on `lesson-videos` at the user's go-ahead. They reach GitHub and `main` together with the video.
+- **Lesson 1 video going live.** The `lesson-videos` branch was pushed on 2026-12-09 after the connection improved. It holds the video commit (`46722e7`) and the project notes. Next: pull request into `main`, checks, merge, then confirm the video plays at `https://teeapp.vercel.app/live/#/learn/what-is-ai/what-is-ai-really`. The user asked for the video on `/live`, so this merge has their go-ahead.
 
 ## Done
 
@@ -54,13 +47,17 @@ Once on a faster connection:
 | QR code points to the main address | It was made before the Coming soon page, and the user hasn't asked to change it. People who scan it see "Coming soon". |
 | Pull requests are merged on the user's go-ahead, with no partner review | The user's standing preference. |
 | Lead session plans and reviews; Opus subagents write the code | Set by the user on 2026-12-07. See `CLAUDE.md`. |
+| "Removing everything" means content only | The user chose this on 2026-12-09. The design, XP, badges and the lesson 1 video stay. |
+| Rebuild happens on a `rebuild` branch; `/live` keeps the current version until a rebuilt part is ready | Nothing half-finished shows on the live site. Each pull request gets a Vercel preview link. |
+| Prompt Maker stays without live AI | The site rules in `README.md`: no server, no tracking, everything from data files. v2 gets its detail from better questions and wording. |
+| Split tests per feature and courses per file before the rebuild | So subagents can work at the same time without touching the same files. |
 
 ## Branches and pull requests
 
 | Branch | Where | Status |
 | --- | --- | --- |
 | `main` | GitHub and local | At `57d0d88`. This is what Vercel publishes. |
-| `lesson-videos` | Local only | Video commit `46722e7` plus the project notes commit. Blocked on the push. Currently checked out. |
+| `lesson-videos` | GitHub and local | Pushed on 2026-12-09. Video commit `46722e7` plus the project notes. Going into `main` by pull request. |
 | `lesson-1-video` | Local only | At `93ca32a`. The original video commit, made before the `/live` change. It is checked out in another session's temporary worktree. `lesson-videos` replaces it, so don't push it. |
 | `vercel-hosting` | GitHub and local | Merged as pull request #3. |
 | `ui-v2`, `tee-mvp` | GitHub and local | Merged as pull requests #2 and #1. |
@@ -97,6 +94,7 @@ No pull requests are open. #1, #2 and #3 are all merged.
 
 - `video/` holds the source and renders for lesson videos (about 31 MB). It is not committed on purpose. Lesson 1's source is in `video/what-is-ai/`, which has its own README.
 - The finished lesson 1 video is 1920x1080, 41.65 seconds, 5.3 MB. Captions are drawn into the picture.
+- **Slow uploads:** on 2026-12-07 this computer uploaded at about 78 KB/s and GitHub dropped the 5.3 MB push after about 20 seconds (`HTTP 408`), 4 times. On 2026-12-09 it measured about 105 KB/s and the push worked with `git -c http.postBuffer=524288000 push`. If a video push fails, retry later or on other Wi-Fi. A 720p copy from `avconvert` came out larger (15.3 MB), so shrinking is not a fix. SSH is not set up and `ffmpeg` is not installed.
 - To add a video to a lesson, follow the "Videos" part of `README.md`.
 
 **Other untracked files**
