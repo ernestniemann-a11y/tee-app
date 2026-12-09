@@ -88,7 +88,7 @@ function CoursePage({ course, progress }: { course: Course; progress: Progress }
             return (
               <li key={lesson.id}>
                 <Link to={lessonPath(course, lesson)} className={`${lit} flex h-full gap-4 p-3.5`}>
-                  <VideoThumb minutes={lesson.minutes} state="play" className="min-h-[130px] w-[180px] shrink-0" />
+                  <VideoThumb minutes={lesson.minutes} poster={lesson.video?.poster} state="play" className="min-h-[130px] w-[180px] shrink-0" />
                   <span className="flex flex-col gap-1.5 py-1">
                     <span className="text-[15px] font-bold">Lesson {n}, up next</span>
                     <span className="text-[23px] font-bold">{lesson.title}</span>

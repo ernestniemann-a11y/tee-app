@@ -35,12 +35,20 @@ export interface FactCheckActivity {
 }
 export type Activity = SpotTheAiActivity | TrainSorterActivity | NextWordActivity | FactCheckActivity;
 
+export interface LessonVideo {
+  /** Files in /public, like "./videos/how-ai-learns.mp4" and "./videos/how-ai-learns.jpg". */
+  src: string;
+  poster: string;
+  /** What the narrator says, one line each. Captions are drawn into the video itself. */
+  transcript: string[];
+}
+
 export interface Lesson {
   id: string;
   title: string;
   minutes: number;
-  /** A file in /public, like "./videos/how-ai-learns.mp4". Leave it out to show "Video coming soon". */
-  video?: string;
+  /** Leave it out to show "Video coming soon". */
+  video?: LessonVideo;
   keyIdeas: { term: string; text: string }[];
   activity: Activity;
 }

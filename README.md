@@ -41,7 +41,9 @@ Run `npm test` after editing. It catches mistakes like a missing answer.
 
 **Lessons.** Each lesson has `minutes`, three `keyIdeas`, and one `activity` (the lab). Lab types are `spotTheAi`, `trainSorter`, `nextWord` and `factCheck`. Look at the existing lessons for their fields. Answers count from 0.
 
-**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the file in `public/videos/` and add `"video": "./videos/name.mp4"` to that lesson.
+**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the MP4 and a poster image in `public/videos/` and add this to that lesson in `src/data/courses.json`:
+`"video": { "src": "./videos/name.mp4", "poster": "./videos/name.jpg", "transcript": ["What the narrator says, one line each."] }`.
+Captions are drawn into the video, and the transcript shows under it. Lesson 1's video is made in `video/what-is-ai/` (see its README).
 
 **Opportunities.** All the listings are made-up samples. When you add a real one, use its real link and set `"sample": false`. Use `"deadline": null` for rolling.
 

@@ -35,7 +35,7 @@ export function FactCheck({ activity, onResult }: LabProps<FactCheckActivity>) {
                   key={c.text}
                   type="button"
                   disabled={revealed}
-                  onClick={() => setMarks(marks.map((x, j) => (j === i ? nextMark(x) : x)))}
+                  onClick={() => setMarks((prev) => prev.map((x, j) => (j === i ? nextMark(x) : x)))}
                   aria-label={`${c.text} ${revealed ? (c.real ? "Real" : "Made up") : m ? `Marked ${m}` : "Not marked"}`}
                   className={`mr-1 inline rounded-t-md border-b-[3px] px-1.5 py-0.5 text-left ${line} enabled:hover:bg-sky-tint`}
                 >

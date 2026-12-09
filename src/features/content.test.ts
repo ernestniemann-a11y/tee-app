@@ -73,6 +73,17 @@ describe("courses.json", () => {
       }
     }
   });
+  const publicVideos = Object.keys(import.meta.glob("../../public/videos/*", { query: "?url" }));
+  it("points every lesson video at real files", () => {
+    for (const l of lessons) {
+      if (!l.video) continue;
+      for (const file of [l.video.src, l.video.poster]) {
+        expect(file).toMatch(/^\.\/videos\/[\w-]+\.(mp4|jpg)$/);
+        expect(publicVideos).toContain(`../../public/${file.slice(2)}`);
+      }
+      expect(l.video.transcript.length).toBeGreaterThan(0);
+    }
+  });
   it("unlocks lessons in order", () => {
     const course = courses[0]!;
     const status = (p = emptyProgress) => course.lessons.map((l) => lessonStatus(course, l, p));
