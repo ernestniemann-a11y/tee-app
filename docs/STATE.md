@@ -19,14 +19,12 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## Next steps
 
-1. Review Prompt Maker v2 when its subagent reports: read the diff, run `npm test` and `npm run build`, check the page at 1366x610. Then bring its commit onto `rebuild` (cherry-pick from its worktree branch).
-2. Write the lesson 2 outline (objective, three key ideas, lab idea) for the user to check.
-3. Merge the Exploration branch when that chat reports it is ready, then update the Home page for it.
-4. Final join-up (plan phase 4): Home page, `README.md` for the Prompt Maker, full browser check, then pull request into `main` on the user's go-ahead.
+1. Write the lesson 2 outline (objective, three key ideas, lab idea) for the user to check.
+2. Merge the Exploration branch when that chat reports it is ready, then update the Home page for it.
+3. Final join-up (plan phase 4): Home page (it is about 20px too tall at 1366x610), full browser check, then pull request from `rebuild` into `main` on the user's go-ahead.
 
 ## In progress
 
-- **Prompt Maker v2** (started 2026-12-09): the user approved the mockup ("Rebuild: Prompt Maker v2" on the private design canvas "TEE current UI"). An Opus subagent is building it in its own git worktree cut from `rebuild`, and will commit there. It may change only `src/features/prompt-maker/`, `src/data/prompts.json` and `src/data/tools.json`.
 - **Exploration runs in its own chat** ("Exploration: real listings", started 2026-12-09), in its own worktree, branch `claude/explore-listings-9fa792`, cut from `rebuild`. It owns `src/features/explore/`, `src/data/opportunities.json` and `docs/EXPLORE.md`, and writes `src/features/explore/opportunities.test.ts`. It must not edit `docs/STATE.md`, `docs/PLAN.md`, `src/features/home/HomePage.tsx` or anything under `src/features/courses/` or `src/features/prompt-maker/`. `HomePage.tsx` imports `deadlineLabel`, `opportunities` and `TYPES` from `src/features/explore/opportunities.ts`, so those must keep working. It opens its pull request into `main` when the user says so. Its worktree still has the old `src/features/content.test.ts`; `rebuild` deleted that file, so at merge time keep it deleted.
 
 ## Done
@@ -37,6 +35,7 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 - **Lesson 1 video is live** (pull request #4, merged into `main` on 2026-12-09, commit `27446a7`). Checked on the live site: it plays in lesson 1 under `/live`. The same pull request added `CLAUDE.md` and `docs/STATE.md` to `main`.
 - **Tests and course data split** (2026-12-09, commit `461d49c` on `rebuild`): one test file per feature, one data file per module in `src/data/courses/`. `src/features/content.test.ts` and `src/data/courses.json` are gone.
 - **Module structure** (2026-12-09, commit `6271f2f` on `rebuild`): 3 modules, 10 lessons numbered straight through. Lesson 1 is live and unchanged; lessons 2 to 10 are `"status": "soon"` with an `objective` each. Reviewed: 30 tests pass, build passes, Learn and Home checked at 1366x610 with no console errors.
+- **Prompt Maker v2** (2026-12-09, on `rebuild`): built from the mockup the user approved. The student types their exact class and topic, picks one of 10 goals, can add two details, and gets a prompt in five labeled parts (ROLE, CONTEXT, TASK, RULES, CHECK) with a "Why each part helps" toggle and follow-ups. All wording is in `src/data/prompts.json`. Reviewed: 46 tests pass, build passes, fits 1366x610 with no page scroll, no console errors.
 - **QR code** for `https://teeapp.vercel.app`: `teeapp-qr.png` and `teeapp-qr.svg` in the repo root, black on a transparent background. They are not committed.
 
 ## Decisions and why
@@ -64,6 +63,8 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 | Saved progress for lessons that are not live is deleted on load; XP and badges are kept | New lessons 2 and 5 reuse old lesson ids (`how-ai-learns`, `why-ai-gets-things-wrong`), so old progress would wrongly mark them done when they go live. |
 | `src/progress/store.ts` imports the live lesson list from `src/features/courses/courses.ts` | Needed for the cleanup above. A small, accepted break from "each feature stands alone". |
 | Prompt Maker v2 copies the five parts as plain text without their labels | Reads naturally when pasted into a chat tool. |
+| Class matching: the keyword that appears first in the class name wins, but History beats Language | "Latin American History" must get history rules, not "reply in the language". Set with `"beats": ["language"]` on the History family in `src/data/prompts.json`. |
+| Prompt Maker differs from the mockup in small ways: wider left column, slightly smaller goal buttons, a dark "!" error instead of dark red, starts empty, Enter copies | Needed to fit 10 goals in two rows at 1366x610; the theme has no dark red. Told to the user on 2026-12-09. |
 
 ## Branches and pull requests
 
@@ -94,6 +95,8 @@ No pull requests are open. #1, #2, #3 and #4 are all merged.
 
 - Other sessions' worktrees live under `.claude/worktrees/`. `vite.config.ts` tells vitest to skip `.claude/**`.
 - **To publish a lesson:** in its module file under `src/data/courses/`, change `"status": "soon"` to `"live"` and add `minutes`, three `keyIdeas` and an `activity`. `README.md` has the details.
+- Known Prompt Maker edge cases: "Psychology" and "Greek Mythology" do not get their best family (general and Language). Fix by adding keywords in `src/data/prompts.json`.
+- Subagent worktrees appear under `.claude/worktrees/agent-*`. The Agent tool cut one from `main`, not from the checked-out branch, so tell a worktree subagent to reset to the wanted branch first. After its commit is cherry-picked, remove the worktree and its branch.
 - **Home is about 20px taller than 610px** at 1366 wide (page height 631), on the live site too. It was like this before the rebuild. Fix it in the final join-up.
 - The Learn page scrolls (about 1470px tall) now that it lists 10 lessons. That is expected.
 
