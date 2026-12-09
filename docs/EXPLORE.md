@@ -66,14 +66,71 @@ Each listing still links to its own real source page, and only facts from that p
 5. `npm test` and `npm run build` must pass, and the lead checks the page in the browser.
 6. The lead tells the user what was added and what could not be confirmed.
 
+## Area
+
+The user chose **Cambridge, MA only** on 2026-12-09, starting with what Cambridge Rindge and Latin School (CRLS) posts.
+
+## Source pages
+
+These are the pages Cambridge students use to find opportunities. Check them again when looking for new listings.
+
+| Page | What it holds |
+| --- | --- |
+| [City STEAM Opportunities spreadsheet](https://docs.google.com/spreadsheets/d/1vjFMfU6ZTxiIhnfQe1XPdAThJNICk_yEAW0Y-g6OZvc/edit) | The best live list. Kept by the City's Office of Workforce Development and linked from the Cambridge Public Schools career page. It has a "2026-2027 Opps" tab. |
+| [Cambridge Public Schools: High School Career Connected Learning](https://www.cpsd.us/administration/career-connected-learning/high-school) | Internship courses, RSTA co-op, and links to the two lists in this table. |
+| [CRLS Youth Employment Center](https://crls.cpsd.us/academics/student-services/youth-employment-center) | Job help inside CRLS, run by the City. |
+| [City teen employment page](https://www.cambridgema.gov/Departments/humanserviceprograms/officeofworkforcedevelopment/teenemploymentcontent) | The summer jobs program, STEAM internships and the Youth Employment Center. |
+| [Human Service Programs news](https://www.cambridgema.gov/Departments/humanserviceprograms/News) | New calls for teen internships and summer jobs are posted here. |
+| [Find It Cambridge: middle and high school](https://finditcambridge.org/services/middle-and-high-school-opportunities) | A city-backed directory. Mostly programs, with some jobs and volunteering. |
+
 ## Listings added
 
-None yet.
+All 13 were added on 2026-12-09. The lead opened each listing's own page that day and checked every fact against it.
+
+| Listing id | Type | Deadline | Note |
+| --- | --- | --- | --- |
+| `broad-summer-scholars` | Internship | 2027-01-20 | |
+| `hms-project-success` | Internship | 2027-01-27 | For students who live in Boston or Cambridge. The page does not say where the labs are, so no location is shown. |
+| `ragon-rise` | Internship | 2027-01-31 | The page says "paid" with no amount. |
+| `mit-museum-teen-science-cafe` | Career | 2027-01-30 | The date is the last session listed, not an apply-by date. The page says to sign up first. |
+| `ifp-studios-internship` | Internship | none | The link is the application form for school year 2026-27. Spring sections end in late May 2027. |
+| `cyp-teen-internships` | Internship | none | Sign-up is announced by Cambridge Youth Programs each season. |
+| `cambridge-steam-internships` | Internship | none | The page has no dates. |
+| `rsta-cooperative-education` | Internship | none | For RSTA seniors only. The page has no dates. |
+| `youth-employment-center` | Career | none | Job help, not a job. |
+| `green-jobs-consultation` | Career | none | Advice that leads to internships and training. |
+| `mayors-summer-youth-employment` | Career | none | Between seasons. The page says 2027 details come in early spring 2027. |
+| `library-teen-advisory-board` | Volunteering | none | The page does not give ages. |
+| `east-end-house-volunteer` | Volunteering | none | |
+
+## Left out, and why
+
+| Opportunity | Why it is not on the page |
+| --- | --- |
+| The Work Force (Cambridge Housing Authority) | Two pages disagree about whether sign-up is open. |
+| Cambridge Youth Council | Applications are finished for this school year. |
+| Library Youth Page job | The page says it is no longer taking applications. |
+| PRISM (Ragon Institute) | Its own page still shows last year's deadline. Only the city spreadsheet has a 2027 date. |
+| MIT Museum Teen Programming Council | Closed. The page says to check back in spring for 2027-2028. |
+| Science Club for Girls Junior Mentors | The page lists places and times but does not explain the role, and looks old. |
+| Community Art Center teen programs | The page does not say whether teens are paid. |
+| Cambridge Community Television summer program | Teens apply through the Mayor's summer jobs program, which is already listed. |
+| CRLS Senior Internship and Good Work Seminar | The page asks for a school sign-in, so the lead could not check it. |
+| CRLS in-school volunteering (mentoring, student guides, peer tutoring) | The only list found was last updated in February 2024. |
+| STEM Opportunities Open House | It is on 2026-12-10 and has no page of its own. |
+| Green Cambridge Canopy Crew, Food for Free, Cambridge Health Alliance youth programs | Closed or paused. |
+
+## Check again
+
+- **Early spring 2027:** the Mayor's summer jobs page should get its 2027 details and a deadline.
+- **Around February 2027:** Cambridge Youth Programs posted its spring internship sign-up in early February last year.
+- **Late May 2027:** the iFp Studios form is for school year 2026-27. Check for a summer or fall form.
+- **Spring 2027:** the MIT Museum Teen Programming Council application, and new Teen Science Cafe dates.
+- Listings with no deadline never hide by themselves. Open each one again every month or two and update its `checked` date, or remove it.
 
 ## Still open
 
-- The user needs to say which area to search (their city or region, US-wide and online, or both). This file is public, so it must not name the user's school.
-- Then: find the source pages, collect the listings, and add them.
+- More listings: the user can send links or screenshots, or ask for another search.
 - Nothing is pushed. The branch is `claude/explore-listings-9fa792`, cut from `rebuild`. A pull request into `main` is opened only when the user says so.
 
 ## Home page change needed
