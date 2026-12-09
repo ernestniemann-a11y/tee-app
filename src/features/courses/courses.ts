@@ -1,4 +1,4 @@
-import data from "../../data/courses.json";
+import whatIsAi from "../../data/courses/what-is-ai.json";
 import type { Progress } from "../../progress/progress";
 
 export interface SpotTheAiActivity {
@@ -59,7 +59,8 @@ export interface Course {
   lessons: Lesson[];
 }
 
-export const courses = data as unknown as Course[];
+/** Courses in the order they show. Add a new course file here. */
+export const courses = [whatIsAi] as unknown as Course[];
 
 export const lessonKey = (course: Course, lesson: Lesson) => `${course.id}/${lesson.id}`;
 export const courseLessonKeys = (course: Course) => course.lessons.map((l) => lessonKey(course, l));

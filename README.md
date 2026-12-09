@@ -34,14 +34,14 @@ You don't need to touch code for these:
 | --- | --- |
 | Subjects, goals, prompt wording and example topics | `src/data/prompts.json` |
 | The Tools page | `src/data/tools.json` |
-| Courses, lessons, key ideas and labs | `src/data/courses.json` |
+| Courses, lessons, key ideas and labs | `src/data/courses/` (one file per course) |
 | Opportunities | `src/data/opportunities.json` |
 
 Run `npm test` after editing. It catches mistakes like a missing answer.
 
 **Lessons.** Each lesson has `minutes`, three `keyIdeas`, and one `activity` (the lab). Lab types are `spotTheAi`, `trainSorter`, `nextWord` and `factCheck`. Look at the existing lessons for their fields. Answers count from 0.
 
-**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the MP4 and a poster image in `public/videos/` and add this to that lesson in `src/data/courses.json`:
+**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the MP4 and a poster image in `public/videos/` and add this to that lesson in its course file in `src/data/courses/`:
 `"video": { "src": "./videos/name.mp4", "poster": "./videos/name.jpg", "transcript": ["What the narrator says, one line each."] }`.
 Captions are drawn into the video, and the transcript shows under it. Lesson 1's video is made in `video/what-is-ai/` (see its README).
 

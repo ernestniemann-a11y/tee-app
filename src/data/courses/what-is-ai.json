@@ -1,0 +1,111 @@
+{
+  "id": "what-is-ai",
+  "title": "What is AI?",
+  "summary": "How AI works, how it learns, and when to trust it.",
+  "lessons": [
+    {
+      "id": "what-is-ai-really",
+      "title": "What is AI, really?",
+      "minutes": 7,
+      "video": {
+        "src": "./videos/what-is-ai.mp4",
+        "poster": "./videos/what-is-ai.jpg",
+        "transcript": [
+          "For decades, programmers wrote every rule by hand: if this happens, do that.",
+          "Most AI today uses machine learning, which works the other way: show the computer examples with the right answers, and it figures out the rules.",
+          "What it learns is called a model. Show it a new photo, and it can say what's in it.",
+          "Some models learn one job, like unlocking your phone. Others learn from so much text that they can help with all kinds of tasks, like AI chatbots.",
+          "Either way, the AI learned its rules from examples instead of being told them."
+        ]
+      },
+      "keyIdeas": [
+        { "term": "Rule-based software", "text": "does exactly what a programmer wrote: if this happens, do that. A calculator works this way, and it never learns." },
+        { "term": "Machine learning", "text": "means showing a computer examples with the right answers so it figures out the rules itself. Most AI today works this way." },
+        { "term": "A model", "text": "is what the computer learns. Some do one job, like face unlock. Others learned from so much text that they can help with all kinds of tasks, like AI chatbots." }
+      ],
+      "activity": {
+        "type": "spotTheAi",
+        "title": "Spot the AI",
+        "intro": "Tap every feature on this phone that uses AI: software that learned its rules from examples instead of being told them. Then check your picks.",
+        "items": [
+          { "name": "Face unlock", "icon": "ID", "ai": true, "why": "One job. Its model learned what your face looks like from photos of it." },
+          { "name": "Calculator", "icon": "+-", "ai": false, "why": "A programmer wrote the math rules. It never learns." },
+          { "name": "Photo search", "icon": "Pic", "ai": true, "why": "One job. It learned to spot dogs, beaches and more from millions of labeled photos." },
+          { "name": "Alarm clock", "icon": "7:00", "ai": false, "why": "If it's the time you set, ring. A rule, no learning." },
+          { "name": "Chatbot", "icon": "Hi", "ai": true, "why": "Many tasks. It learned from so much text that it can explain, translate, summarize and write." },
+          { "name": "Autocorrect", "icon": "Abc", "ai": true, "why": "One job. It learned which word you probably meant from huge amounts of typing." },
+          { "name": "Battery level", "icon": "%", "ai": false, "why": "It reads the battery and shows the number. No examples, no learning." },
+          { "name": "Music picks", "icon": "Mus", "ai": true, "why": "One job. It learns your taste from what you and millions of others play and skip." },
+          { "name": "Flashlight", "icon": "On", "ai": false, "why": "It just turns a light on." },
+          { "name": "Spam filter", "icon": "@", "ai": true, "why": "One job. It learned from millions of emails that people marked as spam." }
+        ]
+      }
+    },
+    {
+      "id": "how-ai-learns",
+      "title": "How AI learns",
+      "minutes": 8,
+      "keyIdeas": [
+        { "term": "Training data", "text": "is the set of examples a model learns from." },
+        { "term": "Labels", "text": "tell the model what each example is. Wrong labels teach wrong patterns." },
+        { "term": "Accuracy", "text": "is how often the model is right on examples it has never seen." }
+      ],
+      "activity": {
+        "type": "trainSorter",
+        "title": "Train a sorter",
+        "intro": "You're the teacher. Label each creature as a Bloop or a Zig, then train the model and test it on creatures it hasn't seen.",
+        "labels": ["Bloop", "Zig"],
+        "train": ["round", "spiky", "round", "spiky", "spiky", "round"],
+        "test": ["spiky", "round", "round", "spiky"]
+      }
+    },
+    {
+      "id": "how-chatbots-write",
+      "title": "How chatbots write",
+      "minutes": 8,
+      "keyIdeas": [
+        { "term": "Tokens", "text": "are the small pieces of words a chatbot reads and writes, one at a time." },
+        { "term": "Probability", "text": "is how often a piece followed similar words in the text the model learned from." },
+        { "term": "Randomness", "text": "lets the model pick a likely piece that isn't always the top one, so answers can change." }
+      ],
+      "activity": {
+        "type": "nextWord",
+        "title": "Next-word lab",
+        "intro": "A chatbot writes one piece at a time by guessing what's likely to come next. You be the chatbot.",
+        "start": "The best part of summer is",
+        "rounds": [
+          [{ "word": "the", "p": 40 }, { "word": "swimming", "p": 25 }, { "word": "sleeping", "p": 15 }, { "word": "homework", "p": 3 }],
+          [{ "word": "beach", "p": 45 }, { "word": "food", "p": 20 }, { "word": "freedom", "p": 12 }, { "word": "math", "p": 2 }]
+        ],
+        "challenge": {
+          "question": "You ask a chatbot the same question twice and get two different answers. Why?",
+          "options": ["It searched the web again", "It picks from likely words, with some randomness", "It got smarter since you last asked"],
+          "answer": 1,
+          "explain": "Randomness means a different likely word can win each time."
+        }
+      }
+    },
+    {
+      "id": "why-ai-gets-things-wrong",
+      "title": "Why AI gets things wrong",
+      "minutes": 9,
+      "keyIdeas": [
+        { "term": "Hallucination", "text": "is when AI states something false as if it were true." },
+        { "term": "Made-up sources", "text": "are books, quotes and links that look real but don't exist." },
+        { "term": "Verification", "text": "means checking anything that has to be true against a source you find yourself." }
+      ],
+      "activity": {
+        "type": "factCheck",
+        "title": "Fact-check the chatbot",
+        "intro": "Chatbots can make up facts that sound real. Tap each underlined claim to mark it Trust or Check.",
+        "question": "Who invented the light bulb, and when?",
+        "claims": [
+          { "text": "Thomas Edison made a long-lasting light bulb in 1879,", "real": true, "why": "Real. Edison and his team built a long-lasting bulb that year." },
+          { "text": "after Joseph Swan worked on one in England.", "real": true, "why": "Real. Swan built his own bulb around the same time." },
+          { "text": "In his 1882 book The Glow of Progress, Edison wrote:", "real": false, "why": "Made up. There's no such book. Chatbots can invent sources that look real." },
+          { "text": "\"Light is the one invention that will never be improved.\"", "real": false, "why": "Made up. It's a fake quote. Search for any quote before you use it." }
+        ]
+      }
+    }
+  ]
+}
