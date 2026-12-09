@@ -14,19 +14,20 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## Blockers
 
-- **`docs/PLAN.md` is waiting for the user's approval.** No rebuild work starts before that. The file is not committed yet.
-- Uploads from this computer are slow and can fail for files of about 5 MB. See "Commands and gotchas".
+- None. Waiting on the user only for: the Prompt Maker mockup approval (once drawn) and two small readings of the module list (see `docs/PLAN.md`, "What the user needs to decide").
 
 ## Next steps
 
-1. Get the user's answer on the plan and on the course catalog inside it.
-2. Commit `docs/PLAN.md` once approved.
-3. Phase 0 of the plan: make the `rebuild` branch from `main`, empty the content, split the tests and the course files.
-4. Draw the Prompt Maker v2 mockup for approval before building it.
+1. Phase 0: split `src/features/content.test.ts` into one test file per feature, and split the course data into one file per module.
+2. Build the module structure: 3 modules, 10 lessons, lesson 1 unchanged, lessons 2 to 10 shown as "coming soon".
+3. Draw the Prompt Maker v2 mockup for approval, then build it.
+4. Write lesson outlines for the user to check, starting with lesson 2.
+5. Merge the Exploration branch when that chat reports it is ready.
 
 ## In progress
 
-- **Rebuild plan:** `docs/PLAN.md` is written and waiting for the user's approval. It is in the working folder on the `rebuild` branch, not committed.
+- **Rebuild on the `rebuild` branch**, following `docs/PLAN.md` (approved 2026-12-09).
+- **Exploration runs in its own chat**, started 2026-12-09, on its own branch cut from `rebuild`. It owns `src/features/explore/`, `src/data/opportunities.json` and `docs/EXPLORE.md`. It must not edit `docs/STATE.md`, `docs/PLAN.md`, `src/features/home/HomePage.tsx` or anything under `src/features/courses/` or `src/features/prompt-maker/`. `HomePage.tsx` imports `deadlineLabel`, `opportunities` and `TYPES` from `src/features/explore/opportunities.ts`, so those must keep working.
 
 ## Done
 
@@ -52,6 +53,10 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 | Rebuild happens on a `rebuild` branch; `/live` keeps the current version until a rebuilt part is ready | Nothing half-finished shows on the live site. Each pull request gets a Vercel preview link. |
 | Prompt Maker stays without live AI | The site rules in `README.md`: no server, no tracking, everything from data files. v2 gets its detail from better questions and wording. |
 | Split tests per feature and courses per file before the rebuild | So subagents can work at the same time without touching the same files. |
+| Education is 3 modules with 10 lessons numbered straight through | The user's format, given on 2026-12-09. It replaces the five-course idea. Lesson 1 stays unchanged because the user said it already matches. |
+| A module is a "course" in the code; module 1 keeps the id `what-is-ai` | Lesson 1's link and saved progress keep working, and the code changes stay small. |
+| Lessons 4 and 5 sit in module 1, named "Understanding AI" | The user's list had an unnamed "Module 2" heading above them and no name for module 1. This is the lead's reading and the user can change it. |
+| Exploration is built in a separate chat and branch | The user asked for it so both can move at once. |
 
 ## Branches and pull requests
 
