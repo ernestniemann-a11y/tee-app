@@ -47,7 +47,21 @@
       "id": "how-ai-learns",
       "title": "How AI learns",
       "objective": "Explain how a model learns from examples instead of rules.",
-      "status": "soon"
+      "status": "live",
+      "minutes": 8,
+      "keyIdeas": [
+        { "term": "Training data", "text": "is the set of examples a model learns from. Each example comes with the right answer, like a photo labeled \"cat\"." },
+        { "term": "Training", "text": "is practice. The model guesses, checks its guess against the right answer, and adjusts a little. After many rounds it finds the pattern." },
+        { "term": "Bad examples", "text": "teach bad patterns. With too few examples, or wrong ones, the model learns the wrong thing and makes mistakes." }
+      ],
+      "activity": {
+        "type": "trainSorter",
+        "title": "Train a sorter",
+        "intro": "You're the teacher. Bloops are round and Zigs are spiky. Label all 6 examples, then train the model and test it on creatures it has never seen. Then give it a few wrong labels and try again.",
+        "labels": ["Bloop", "Zig"],
+        "train": ["round", "spiky", "round", "spiky", "spiky", "round"],
+        "test": ["spiky", "round", "round", "spiky"]
+      }
     },
     {
       "id": "ai-history",

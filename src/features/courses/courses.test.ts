@@ -103,9 +103,11 @@ describe("lesson order with coming-soon lessons", () => {
     expect(courseLessonKeys(a).every((k) => p.lessonsDone.includes(k))).toBe(false);
     expect(finishLesson(done("a/a1"), "a/a3", courseLessonKeys(a), 1, "2026-12-09").reward.badges).not.toContain("course-complete");
   });
-  it("only has lesson 1 live in the real program for now", () => {
+  it("has lessons 1 and 2 live in the real program for now", () => {
+    const key = (i: number) => lessonKey(courses[0]!, courses[0]!.lessons[i]!);
     expect(nextLesson(emptyProgress)).toMatchObject({ lesson: { id: "what-is-ai-really" }, number: 1 });
-    expect(nextLesson(done(lessonKey(courses[0]!, courses[0]!.lessons[0]!)))).toBeNull();
+    expect(nextLesson(done(key(0)))).toMatchObject({ lesson: { id: "how-ai-learns" }, number: 2 });
+    expect(nextLesson(done(key(0), key(1)))).toBeNull();
   });
 });
 
