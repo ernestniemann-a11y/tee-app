@@ -26,13 +26,14 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## In progress
 
-- **Lesson 1 video going live.** The `lesson-videos` branch was pushed on 2026-12-09 after the connection improved. It holds the video commit (`46722e7`) and the project notes. Next: pull request into `main`, checks, merge, then confirm the video plays at `https://teeapp.vercel.app/live/#/learn/what-is-ai/what-is-ai-really`. The user asked for the video on `/live`, so this merge has their go-ahead.
+- **Rebuild plan:** `docs/PLAN.md` is written and waiting for the user's approval. It is in the working folder on the `rebuild` branch, not committed.
 
 ## Done
 
 - **Hosting moved from GitHub Pages to Vercel** (pull request #3, merged into `main` on 2026-12-03, commit `57d0d88`).
 - **Coming soon page:** `https://teeapp.vercel.app` shows "TEE is coming soon". The app is at `https://teeapp.vercel.app/live`.
 - **GitHub Pages turned off** on 2026-12-03. The old `github.io` address now returns "not found".
+- **Lesson 1 video is live** (pull request #4, merged into `main` on 2026-12-09, commit `27446a7`). Checked on the live site: it plays in lesson 1 under `/live`. The same pull request added `CLAUDE.md` and `docs/STATE.md` to `main`.
 - **QR code** for `https://teeapp.vercel.app`: `teeapp-qr.png` and `teeapp-qr.svg` in the repo root, black on a transparent background. They are not committed.
 
 ## Decisions and why
@@ -56,13 +57,14 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 | Branch | Where | Status |
 | --- | --- | --- |
-| `main` | GitHub and local | At `57d0d88`. This is what Vercel publishes. |
-| `lesson-videos` | GitHub and local | Pushed on 2026-12-09. Video commit `46722e7` plus the project notes. Going into `main` by pull request. |
-| `lesson-1-video` | Local only | At `93ca32a`. The original video commit, made before the `/live` change. It is checked out in another session's temporary worktree. `lesson-videos` replaces it, so don't push it. |
+| `main` | GitHub and local | At `27446a7`. This is what Vercel publishes. |
+| `lesson-videos` | GitHub and local | Merged as pull request #4. |
+| `lesson-1-video` | Local only | At `93ca32a`. The original video commit. It is checked out in another session's temporary worktree. Pull request #4 replaced it, so don't push it. |
+| `rebuild` | Local only | Made from `main` on 2026-12-09 for the rebuild in `docs/PLAN.md`. Currently checked out. |
 | `vercel-hosting` | GitHub and local | Merged as pull request #3. |
 | `ui-v2`, `tee-mvp` | GitHub and local | Merged as pull requests #2 and #1. |
 
-No pull requests are open. #1, #2 and #3 are all merged.
+No pull requests are open. #1, #2, #3 and #4 are all merged.
 
 ## Commands and gotchas
 
