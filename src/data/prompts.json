@@ -1,106 +1,227 @@
 {
-  "examples": [
-    "photosynthesis",
-    "the causes of WW1",
-    "quadratic equations"
+  "ui": {
+    "breadcrumb": "Prompt Maker",
+    "title": "Make a study prompt",
+    "privacy": "Nothing you type is saved. Leave out personal details.",
+    "classLabel": "Your class",
+    "classPlaceholder": "Like AP Biology or Algebra 2",
+    "familyTag": "{family} rules added",
+    "topicLabel": "Topic",
+    "topicPlaceholder": "What exactly are you studying?",
+    "goalLabel": "What do you want to do?",
+    "detailsLabel": "Make it fit you",
+    "optional": "(optional)",
+    "promptLabel": "Your prompt",
+    "partsLabel": "The parts of your prompt",
+    "showWhy": "Why each part helps",
+    "hideWhy": "Hide the why",
+    "whyPrefix": "Why:",
+    "copy": "Copy prompt",
+    "copied": "Copied!",
+    "copiedXp": "Copied! +{xp} XP",
+    "copyFailed": "Copy did not work. Select the text and copy it.",
+    "needsClassAndTopic": "Type your class and topic first",
+    "thenTry": "Then try:"
+  },
+  "placeholders": {
+    "class": "your class",
+    "topic": "your topic"
+  },
+  "honesty": "Help me learn it myself. Do not do my assignment for me.",
+  "detailFormat": "{label}: {value}",
+  "parts": [
+    {
+      "id": "role",
+      "label": "ROLE",
+      "text": "Act as a patient tutor for {class}.",
+      "why": "Telling the AI who to be sets the level and the tone."
+    },
+    {
+      "id": "context",
+      "label": "CONTEXT",
+      "text": "I am a high school student in {class}. Right now I am working on {topic}.{details}",
+      "why": "The more it knows about your class and you, the less generic the answer."
+    },
+    {
+      "id": "task",
+      "label": "TASK",
+      "text": "{task}",
+      "why": "Exact numbers and steps stop it from rambling."
+    },
+    {
+      "id": "rules",
+      "label": "RULES",
+      "text": "{rule} {honesty}",
+      "why": "Rules keep it teaching you, not doing the work for you."
+    },
+    {
+      "id": "check",
+      "label": "CHECK",
+      "text": "Before you start, ask me 1 or 2 questions so you know what I need.",
+      "why": "Questions first means the answer fits you, not an average student."
+    }
   ],
-  "subjects": [
+  "families": [
     {
       "id": "math",
       "label": "Math",
-      "class": "a high school math class"
+      "keywords": ["math*", "algebra*", "geometry", "calc*", "precalc*", "trig*", "statistic*", "stats", "integrated math"],
+      "rule": "Show every step. Let me try the next step before you show it."
     },
     {
       "id": "science",
       "label": "Science",
-      "class": "a high school science class"
+      "keywords": ["bio*", "chem*", "physics", "science", "sciences", "anatomy", "physiology", "environment*", "ecology", "earth", "astronomy", "geology"],
+      "rule": "Use the correct science terms and tell me what each one means. Link ideas to real examples."
     },
     {
       "id": "english",
       "label": "English",
-      "class": "a high school English class"
+      "keywords": ["english", "lit*", "writing", "composition", "ela", "language arts", "journalism", "rhetoric"],
+      "rule": "Give feedback on my ideas and my writing. Never write or rewrite sentences for me."
     },
     {
       "id": "history",
       "label": "History",
-      "class": "a high school history class"
+      "keywords": ["history", "histories", "government", "gov", "civics", "econ*", "geography", "social studies", "political science", "world cultures"],
+      "rule": "Give dates, people and causes. Tell me when historians disagree, and never invent a source."
     },
     {
-      "id": "world-language",
-      "label": "World Language",
-      "class": "a high school world language class"
+      "id": "language",
+      "label": "Language",
+      "keywords": ["spanish", "french", "german", "latin", "chinese", "mandarin", "japanese", "korean", "arabic", "italian", "portuguese", "russian", "hebrew", "greek", "asl", "sign language", "language", "languages"],
+      "rule": "Reply in the language at my level, then in English. Correct my mistakes and explain why."
     },
     {
-      "id": "computer-science",
-      "label": "Computer Science",
-      "class": "a high school computer science class"
-    },
-    {
-      "id": "other",
-      "label": "Other",
-      "class": "a high school class"
+      "id": "coding",
+      "label": "Coding",
+      "keywords": ["computer*", "coding", "programming", "python", "java", "javascript", "csa", "csp", "web design", "web development", "app development", "robotics"],
+      "rule": "Give hints and point to the bug. Never give me the finished code."
     }
   ],
+  "general": {
+    "id": "general",
+    "label": "General",
+    "keywords": [],
+    "rule": "Keep to what a high school class covers."
+  },
   "goals": [
     {
       "id": "quiz",
       "label": "Quiz me",
-      "template": "Act as my study coach. Ask me 5 questions about {topic} for {class}, one at a time. Wait for my answer before the next question. If I'm wrong, give me a hint before telling me the answer. Don't write any of my homework for me.",
-      "points": [
-        "One question at a time",
-        "Hints before answers",
-        "No homework done for you"
-      ]
+      "task": "Quiz me on {topic}. Ask 8 questions, one at a time, starting easy and getting harder. Wait for my answer each time. If I am wrong, give me a hint and let me try again before you explain.",
+      "details": ["What I already know", "Where I get confused"],
+      "followUps": ["Make the questions harder", "Quiz me only on what I missed"]
     },
     {
       "id": "explain",
-      "label": "Explain it simply",
-      "template": "Explain {topic} in under 150 words for {class}. Use one everyday example. Then ask me one question to check that I understood.",
-      "points": [
-        "Clear audience",
-        "Word limit",
-        "Checks you got it"
-      ]
+      "label": "Explain it",
+      "task": "Explain {topic} step by step in plain words. Use one everyday example and one example from this class. Keep it under 200 words, then ask me to explain it back to you.",
+      "details": ["What I already know", "The part I do not get"],
+      "followUps": ["Explain it a different way", "Give me a harder example"]
+    },
+    {
+      "id": "practice",
+      "label": "Practice problems",
+      "task": "Give me 6 practice problems on {topic}, from easy to hard, like the ones in this class. Show one at a time and hide the answer until I try. Then check my work and explain any mistake.",
+      "details": ["What I can already do", "The kind I get wrong"],
+      "followUps": ["Give me 3 more like the last one", "Make them harder"]
     },
     {
       "id": "check",
       "label": "Check my understanding",
-      "template": "I'm going to explain {topic} in my own words for {class}. Ask me to start. Then tell me what I got right, what I missed, and one thing to review. Don't rewrite it for me.",
-      "points": [
-        "You explain first",
-        "Feedback, not answers",
-        "One thing to review"
-      ]
-    },
-    {
-      "id": "practice",
-      "label": "Give me practice problems",
-      "template": "Give me 5 practice problems about {topic} for {class}, from easy to hard. Don't show any answers until I've tried. Then check my work and explain my mistakes.",
-      "points": [
-        "Easy to hard",
-        "Answers hidden",
-        "Explains mistakes"
-      ]
+      "task": "I will explain {topic} in my own words. Ask me to start. Then tell me what I got right, what I missed, and the one thing to review first. Do not rewrite my explanation.",
+      "details": ["What I think I know", "What I am unsure about"],
+      "followUps": ["Ask me about the part I missed", "Give me one test question on it"]
     },
     {
       "id": "plan",
-      "label": "Make a study plan",
-      "template": "Make me a 5-day plan to study {topic} for {class}. Keep each day under 20 minutes and end each day with a quick self-check. Ask me what I already know before you start.",
-      "points": [
-        "Short daily sessions",
-        "Self-checks",
-        "Starts from what you know"
-      ]
+      "label": "Study plan",
+      "task": "Make me a day-by-day plan to study {topic}. Give each day one small goal and a 3-question self-check. Put the hardest parts early.",
+      "details": ["When my test is", "Minutes I have each day"],
+      "followUps": ["Make it fit fewer days", "Start day 1 with me now"]
     },
     {
       "id": "brainstorm",
-      "label": "Help me brainstorm",
-      "template": "Help me brainstorm ideas about {topic} for {class}. Ask me 3 questions first, then suggest 5 different directions I could take. Don't write the assignment for me.",
-      "points": [
-        "Questions first",
-        "5 directions",
-        "Your work stays yours"
-      ]
+      "label": "Brainstorm",
+      "task": "Help me brainstorm ideas about {topic}. Ask me 3 questions first. Then suggest 5 different directions, and say what is strong and weak about each. I will pick one and do the work.",
+      "details": ["What the assignment asks for", "Ideas I already have"],
+      "followUps": ["Give me 5 more unusual ideas", "Help me pick between two"]
+    },
+    {
+      "id": "unstuck",
+      "label": "Get unstuck",
+      "task": "I am stuck on a problem about {topic}. Ask me to paste the problem and my work so far. Find the first step where I went wrong and give me one hint at a time. Do not give the final answer.",
+      "details": ["What I tried", "Where I got stuck"],
+      "followUps": ["Give me a smaller hint", "Give me a similar problem to try"]
+    },
+    {
+      "id": "review",
+      "label": "Test review",
+      "task": "Help me review {topic} for a test. First list the 5 most important ideas. Then quiz me on each one and keep a list of what I miss. End with a short list of what to study again.",
+      "details": ["When my test is", "What worries me most"],
+      "followUps": ["Quiz me on my weak spots", "Make a one-page summary"]
+    },
+    {
+      "id": "writing",
+      "label": "Writing feedback",
+      "task": "I will paste my writing about {topic}. Tell me 2 things that work and the 3 most important things to fix, with the reason for each. Point to the exact sentence. Do not rewrite it for me.",
+      "details": ["What the assignment asks for", "What I want feedback on"],
+      "followUps": ["Check my changes", "Is my main point clear?"]
+    },
+    {
+      "id": "flashcards",
+      "label": "Flashcards",
+      "task": "Make 12 flashcards for {topic}: a question on the front and a short answer on the back. Then test me on them one at a time, and repeat the ones I miss.",
+      "details": ["Terms or ideas to include", "What to leave out"],
+      "followUps": ["Test me again on the ones I missed", "Add 6 harder cards"]
     }
+  ],
+  "classSuggestions": [
+    "Algebra 1",
+    "Algebra 2",
+    "Geometry",
+    "Precalculus",
+    "AP Calculus AB",
+    "AP Calculus BC",
+    "AP Statistics",
+    "Biology",
+    "AP Biology",
+    "Chemistry",
+    "AP Chemistry",
+    "Physics",
+    "AP Physics 1",
+    "Environmental Science",
+    "AP Environmental Science",
+    "Earth Science",
+    "Anatomy and Physiology",
+    "English 9",
+    "English 10",
+    "English 11",
+    "English 12",
+    "AP English Language",
+    "AP English Literature",
+    "World History",
+    "US History",
+    "AP US History",
+    "AP World History",
+    "Government",
+    "AP Government",
+    "Economics",
+    "AP Macroeconomics",
+    "Geography",
+    "Spanish 1",
+    "Spanish 2",
+    "Spanish 3",
+    "AP Spanish Language",
+    "French 1",
+    "French 2",
+    "German 1",
+    "Latin 1",
+    "Chinese 1",
+    "AP Computer Science A",
+    "AP Computer Science Principles",
+    "Intro to Programming",
+    "Web Design"
   ]
 }

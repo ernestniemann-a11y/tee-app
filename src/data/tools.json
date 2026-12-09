@@ -2,10 +2,10 @@
   {
     "id": "prompt-maker",
     "name": "Prompt Maker",
-    "description": "Build a study prompt for any AI chat tool in 3 steps",
+    "description": "Type your exact class and get a detailed study prompt for any AI chat tool",
     "path": "/tools/prompt-maker",
     "status": "live",
-    "tags": ["7 subjects", "6 goals", "+5 XP per prompt"]
+    "tags": ["Any class", "10 goals", "+5 XP per prompt"]
   },
   {
     "id": "study-helper",
