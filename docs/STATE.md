@@ -14,20 +14,20 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## Blockers
 
-- None. Waiting on the user only for: the Prompt Maker mockup approval (once drawn) and two small readings of the module list (see `docs/PLAN.md`, "What the user needs to decide").
+- **Waiting on the user:** approval of the Prompt Maker v2 mockup. It is the artboard "Rebuild: Prompt Maker v2" on the private design canvas "TEE current UI". Building v2 does not start before that.
+- **Waiting on the user:** two small readings of the module list (lessons 4 and 5 in module 1; the name "Understanding AI"). Work goes on with these as set.
 
 ## Next steps
 
-1. Phase 0: split `src/features/content.test.ts` into one test file per feature, and split the course data into one file per module.
-2. Build the module structure: 3 modules, 10 lessons, lesson 1 unchanged, lessons 2 to 10 shown as "coming soon".
-3. Draw the Prompt Maker v2 mockup for approval, then build it.
-4. Write lesson outlines for the user to check, starting with lesson 2.
-5. Merge the Exploration branch when that chat reports it is ready.
+1. Review the module structure when the subagent reports: read the diff, run `npm test` and `npm run build`, look at Learn and Home at 1366x610. Then commit.
+2. After the mockup is approved: Prompt Maker v2 data and `buildPrompt` with tests, then the page.
+3. Write the lesson 2 outline (objective, three key ideas, lab idea) for the user to check.
+4. Merge the Exploration branch when that chat reports it is ready, then update the Home page for it.
 
 ## In progress
 
-- **Rebuild on the `rebuild` branch**, following `docs/PLAN.md` (approved 2026-12-09).
-- **Exploration runs in its own chat**, started 2026-12-09, on its own branch cut from `rebuild`. It owns `src/features/explore/`, `src/data/opportunities.json` and `docs/EXPLORE.md`. It must not edit `docs/STATE.md`, `docs/PLAN.md`, `src/features/home/HomePage.tsx` or anything under `src/features/courses/` or `src/features/prompt-maker/`. `HomePage.tsx` imports `deadlineLabel`, `opportunities` and `TYPES` from `src/features/explore/opportunities.ts`, so those must keep working.
+- **Module structure** (started 2026-12-09): an Opus subagent is building 3 modules and 10 lessons on `rebuild`, with lesson 1 unchanged and lessons 2 to 10 as "coming soon". Not committed until reviewed.
+- **Exploration runs in its own chat** ("Exploration: real listings", started 2026-12-09), in its own worktree and branch cut from `rebuild`. It owns `src/features/explore/`, `src/data/opportunities.json` and `docs/EXPLORE.md`, and writes `src/features/explore/opportunities.test.ts`. It must not edit `docs/STATE.md`, `docs/PLAN.md`, `src/features/home/HomePage.tsx` or anything under `src/features/courses/` or `src/features/prompt-maker/`. `HomePage.tsx` imports `deadlineLabel`, `opportunities` and `TYPES` from `src/features/explore/opportunities.ts`, so those must keep working. It opens its pull request into `main` when the user says so. Its worktree still has the old `src/features/content.test.ts`; `rebuild` deleted that file, so at merge time keep it deleted.
 
 ## Done
 
@@ -35,6 +35,7 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 - **Coming soon page:** `https://teeapp.vercel.app` shows "TEE is coming soon". The app is at `https://teeapp.vercel.app/live`.
 - **GitHub Pages turned off** on 2026-12-03. The old `github.io` address now returns "not found".
 - **Lesson 1 video is live** (pull request #4, merged into `main` on 2026-12-09, commit `27446a7`). Checked on the live site: it plays in lesson 1 under `/live`. The same pull request added `CLAUDE.md` and `docs/STATE.md` to `main`.
+- **Tests and course data split** (2026-12-09, commit `461d49c` on `rebuild`): one test file per feature, one data file per module in `src/data/courses/`. `src/features/content.test.ts` and `src/data/courses.json` are gone.
 - **QR code** for `https://teeapp.vercel.app`: `teeapp-qr.png` and `teeapp-qr.svg` in the repo root, black on a transparent background. They are not committed.
 
 ## Decisions and why
@@ -84,6 +85,8 @@ No pull requests are open. #1, #2, #3 and #4 are all merged.
 - `vite.config.ts` uses `base: "./"` and the app uses `HashRouter`, so it runs from any folder. Page links look like `/live/#/learn/...`.
 - `vercel.json` redirects `/live` to `/live/` and sends `X-Robots-Tag: noindex, nofollow` for everything under `/live/`.
 - The Coming soon page is plain HTML in `landing/index.html` with its own content security policy. It loads no scripts.
+
+- Other sessions' worktrees live under `.claude/worktrees/`. Until vitest is told to ignore `.claude/**`, plain `npm test` also runs their test files; `npx vitest run --dir src` runs only this checkout's.
 
 **Vercel**
 
