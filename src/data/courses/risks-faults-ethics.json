@@ -1,0 +1,19 @@
+{
+  "id": "risks-faults-ethics",
+  "title": "Risks, faults and ethics",
+  "summary": "How to catch AI mistakes, fake sources, bias and fake content.",
+  "lessons": [
+    {
+      "id": "faults-with-ai",
+      "title": "The faults with AI: hallucinations and false sources",
+      "objective": "Spot made-up facts and fake sources, and fix them yourself.",
+      "status": "soon"
+    },
+    {
+      "id": "bias-and-fake-content",
+      "title": "Bias and fake content",
+      "objective": "Recognize bias in AI answers and spot fake images, video and text.",
+      "status": "soon"
+    }
+  ]
+}

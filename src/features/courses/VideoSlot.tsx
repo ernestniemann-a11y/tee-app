@@ -1,8 +1,8 @@
 import { PlayIcon } from "../../components/icons";
-import type { Lesson } from "./courses";
+import type { LiveLesson } from "./courses";
 
-/** Where each lesson's video goes. Until one is added to courses.json, it says so. */
-export function VideoSlot({ lesson, onWatched }: { lesson: Lesson; onWatched?: () => void }) {
+/** Where each lesson's video goes. Until one is added to its module file in src/data/courses/, it says so. */
+export function VideoSlot({ lesson, onWatched }: { lesson: LiveLesson; onWatched?: () => void }) {
   const { video } = lesson;
   if (video)
     return (

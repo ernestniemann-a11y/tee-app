@@ -6,7 +6,7 @@ import { BADGES } from "../../progress/badges";
 import { currentStreak, localDay, type Progress } from "../../progress/progress";
 import { levelOf, XP_PER_LEVEL, xpIntoLevel } from "../../progress/rules";
 import { useProgress } from "../../progress/store";
-import { courses, doneCount, lessonPath, nextLesson } from "../courses/courses";
+import { courses, doneCount, isLive, lessonKey, lessonPath, moduleNumber, nextLesson, soonCount, totalLessons } from "../courses/courses";
 import { VideoThumb } from "../courses/VideoSlot";
 import { deadlineLabel, opportunities, TYPES } from "../explore/opportunities";
 import { tools } from "../tools/tools";
@@ -15,7 +15,10 @@ export function HomePage() {
   const progress = useProgress();
   const next = nextLesson(progress);
   const isNew = progress.lessonsDone.length === 0 && progress.promptsCopied === 0;
-  const first = courses[0];
+  const first = courses.find((c) => c.lessons.some(isLive));
+  const firstLesson = first?.lessons.find(isLive);
+  const done = courses.reduce((sum, c) => sum + doneCount(c, progress), 0);
+  const ready = totalLessons() - soonCount();
   return (
     <main className="flex flex-1 flex-col gap-3.5 px-6 pt-4 pb-5 md:px-8">
       <section className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5 rounded-[14px] bg-sky-tint px-5 py-2.5">
@@ -23,8 +26,8 @@ export function HomePage() {
           <InfoIcon size={24} />
         </span>
         <p className="flex-[1_1_400px] text-[17px] leading-snug">TEE helps you use AI well: make better study prompts, learn how AI really works, and find what to do next.</p>
-        {isNew && first?.lessons[0] && (
-          <Link to={lessonPath(first, first.lessons[0])} className="text-[17px] font-bold text-sky underline">
+        {isNew && first && firstLesson && (
+          <Link to={lessonPath(first, firstLesson)} className="text-[17px] font-bold text-sky underline">
             New here? Start with lesson 1
           </Link>
         )}
@@ -35,7 +38,7 @@ export function HomePage() {
             <VideoThumb minutes={next.lesson.minutes} poster={next.lesson.video?.poster} state="play" className="h-[170px] flex-[0_0_280px]" />
             <div className="flex flex-[1_1_280px] flex-col gap-3.5">
               <p className="text-[17px] font-bold">
-                Up next in {next.course.title}, lesson {next.number} of {next.course.lessons.length}
+                Up next in Module {moduleNumber(next.course)}, lesson {next.number} of {totalLessons()}
               </p>
               <PageTitle tab="Home" className="text-[52px] leading-none tracking-[-0.02em]">
                 {next.lesson.title}
@@ -51,9 +54,9 @@ export function HomePage() {
           </section>
         ) : (
           <section className={`${lit} flex flex-col justify-center gap-4 p-8`}>
-            <p className="text-[17px] font-bold">You finished every lesson</p>
+            <p className="text-[17px] font-bold">{soonCount() ? "You finished every lesson that's out so far" : "You finished every lesson"}</p>
             <PageTitle tab="Home" className="text-[56px] leading-none tracking-[-0.02em]">
-              Put it to work
+              {soonCount() ? "More lessons are coming soon" : "Put it to work"}
             </PageTitle>
             <Link to="/tools/prompt-maker" className={`${darkButton} min-h-[60px] self-start px-10 text-[22px]`}>
               Make a study prompt
@@ -69,13 +72,13 @@ export function HomePage() {
           ))}
         </PillarCard>
         <PillarCard index={1} text="Short videos and hands-on labs about how AI works.">
-          {first && (
-            <span role="img" aria-label={`${doneCount(first, progress)} of ${first.lessons.length} lessons done`} className="flex w-full gap-1.5">
-              {first.lessons.map((l, i) => (
-                <span key={l.id} className={`h-2 flex-1 rounded ${i < doneCount(first, progress) ? "bg-sky" : "bg-line-strong"}`} />
-              ))}
-            </span>
-          )}
+          <span role="img" aria-label={`${done} of ${ready} lessons done${soonCount() ? `, ${soonCount()} more coming soon` : ""}`} className="flex w-full gap-1.5">
+            {courses.flatMap((c) =>
+              c.lessons.map((l) => (
+                <span key={lessonKey(c, l)} className={`h-2 flex-1 rounded ${!isLive(l) ? "bg-line" : progress.lessonsDone.includes(lessonKey(c, l)) ? "bg-sky" : "bg-line-strong"}`} />
+              )),
+            )}
+          </span>
         </PillarCard>
         <PillarCard index={2} text={exploreLine()}>
           {TYPES.map((type) => (

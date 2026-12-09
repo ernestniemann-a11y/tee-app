@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import type { Plugin } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
 
 // The built site may only load its own files. This is what keeps TEE free of
 // trackers and third-party scripts, so add to it only after talking it over.
@@ -19,4 +20,6 @@ export default defineConfig({
   // Relative paths, so the site works at any address (GitHub Pages, a custom domain).
   base: "./",
   plugins: [react(), tailwindcss(), contentSecurityPolicy],
+  // Skip other sessions' copies of the repo in .claude/worktrees/.
+  test: { exclude: [...configDefaults.exclude, ".claude/**"] },
 });

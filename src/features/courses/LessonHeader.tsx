@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 import { CloseIcon } from "../../components/icons";
 import { useProgress } from "../../progress/store";
-import type { Course } from "./courses";
+import { moduleNumber, totalLessons, type Course } from "./courses";
 
 const STEPS = ["Watch", "Lab", "Done"];
 
-/** Focus mode: no main nav, just a way out, where you are, and your XP. */
+/** Focus mode: no main nav, just a way out, where you are, and your XP. `number` counts across all modules. */
 export function LessonHeader({ course, number, step }: { course: Course; number: number; step: 0 | 1 | 2 }) {
   const { xp } = useProgress();
   return (
@@ -15,7 +15,7 @@ export function LessonHeader({ course, number, step }: { course: Course; number:
           <CloseIcon size={26} />
         </Link>
         <p className="flex-[1_1_260px] text-[17px] text-soft">
-          {course.title} <span aria-hidden>/</span> Lesson {number} of {course.lessons.length}
+          Module {moduleNumber(course)}: {course.title} <span aria-hidden>/</span> Lesson {number} of {totalLessons()}
         </p>
         <ol aria-label="Lesson steps" className="flex items-center gap-2.5 text-base font-bold">
           {STEPS.map((label, i) => (

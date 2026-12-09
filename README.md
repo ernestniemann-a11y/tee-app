@@ -34,14 +34,21 @@ You don't need to touch code for these:
 | --- | --- |
 | Subjects, goals, prompt wording and example topics | `src/data/prompts.json` |
 | The Tools page | `src/data/tools.json` |
-| Courses, lessons, key ideas and labs | `src/data/courses/` (one file per course) |
+| Modules, lessons, key ideas and labs | `src/data/courses/` (one file per module) |
 | Opportunities | `src/data/opportunities.json` |
 
 Run `npm test` after editing. It catches mistakes like a missing answer.
 
-**Lessons.** Each lesson has `minutes`, three `keyIdeas`, and one `activity` (the lab). Lab types are `spotTheAi`, `trainSorter`, `nextWord` and `factCheck`. Look at the existing lessons for their fields. Answers count from 0.
+**Lessons.** The lessons are split into 3 modules, one file each in `src/data/courses/` (the code calls a module a "course"). The order of the modules is set in `src/features/courses/courses.ts`. Lessons are numbered 1 to 10 straight through all modules. Don't change a module or lesson `id`, because saved progress uses it.
 
-**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the MP4 and a poster image in `public/videos/` and add this to that lesson in its course file in `src/data/courses/`:
+Every lesson has a `title`, an `objective` (one sentence: what the student can do after it) and a `status`:
+
+- `"soon"`: not written yet. It shows "Coming soon" and can't be opened. It has only `id`, `title`, `objective` and `status`.
+- `"live"`: ready. It also needs `minutes`, three `keyIdeas`, and one `activity` (the lab). Lab types are `spotTheAi`, `trainSorter`, `nextWord` and `factCheck`. Look at lesson 1 for the fields. Answers count from 0.
+
+To publish a lesson, fill in those fields and change its `status` to `"live"`.
+
+**Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the MP4 and a poster image in `public/videos/` and add this to that lesson in its module file in `src/data/courses/`:
 `"video": { "src": "./videos/name.mp4", "poster": "./videos/name.jpg", "transcript": ["What the narrator says, one line each."] }`.
 Captions are drawn into the video, and the transcript shows under it. Lesson 1's video is made in `video/what-is-ai/` (see its README).
 

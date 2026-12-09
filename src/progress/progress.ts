@@ -98,8 +98,12 @@ export function copyPrompt(p: Progress, today: string): Update {
   return finish(p, after, earned);
 }
 
-/** Reads saved progress, ignoring anything missing or damaged. */
-export function parseProgress(raw: string | null): Progress {
+/**
+ * Reads saved progress, ignoring anything missing or damaged.
+ * With `knownLessons`, lessons that no longer exist (or aren't out yet) are dropped from
+ * lessonsDone and scores. XP and badges are kept.
+ */
+export function parseProgress(raw: string | null, knownLessons?: readonly string[]): Progress {
   let saved: unknown;
   try {
     saved = JSON.parse(raw ?? "null");
@@ -115,10 +119,10 @@ export function parseProgress(raw: string | null): Progress {
   const scores: Record<string, number> = {};
   if (typeof s.scores === "object" && s.scores !== null && !Array.isArray(s.scores))
     for (const [key, value] of Object.entries(s.scores))
-      if (typeof value === "number" && value >= 0 && value <= 1) scores[key] = value;
+      if (typeof value === "number" && value >= 0 && value <= 1 && (!knownLessons || knownLessons.includes(key))) scores[key] = value;
   return {
     xp: count(s.xp),
-    lessonsDone: strings(s.lessonsDone),
+    lessonsDone: strings(s.lessonsDone).filter((key) => !knownLessons || knownLessons.includes(key)),
     scores,
     promptsCopied: count(s.promptsCopied),
     badges: known.filter((id) => strings(s.badges).includes(id)),

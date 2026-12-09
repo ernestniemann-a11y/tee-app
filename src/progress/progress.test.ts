@@ -79,6 +79,10 @@ describe("saved progress", () => {
     const v1 = '{"xp":460,"lessonsDone":["what-is-ai/what-is-ai-really"],"stepsDone":["what-is-ai/what-is-ai-really/playlist"],"promptsCopied":3,"badges":["first-lesson"],"streak":2,"lastDay":"2026-11-29"}';
     expect(parseProgress(v1)).toEqual({ xp: 460, lessonsDone: ["what-is-ai/what-is-ai-really"], scores: {}, promptsCopied: 3, badges: ["first-lesson"], streak: 2, lastDay: "2026-11-29" });
   });
+  it("drops lessons that no longer exist but keeps XP and badges", () => {
+    const old = '{"xp":240,"lessonsDone":["c/1","c/gone"],"scores":{"c/1":1,"c/gone":0.5},"badges":["first-lesson","course-complete"]}';
+    expect(parseProgress(old, ["c/1", "c/2"])).toMatchObject({ xp: 240, lessonsDone: ["c/1"], scores: { "c/1": 1 }, badges: ["first-lesson", "course-complete"] });
+  });
   it("ignores damaged data", () => {
     for (const bad of [null, "", "{", "null", "5", "[]", '"x"']) expect(parseProgress(bad)).toEqual(emptyProgress);
     expect(parseProgress('{"xp":-5,"badges":["fake","prompt-pro"],"lessonsDone":[1,"c/1","c/1"],"scores":{"c/1":0.5,"c/2":9,"c/3":"x"},"streak":9,"lastDay":"soon"}')).toEqual({

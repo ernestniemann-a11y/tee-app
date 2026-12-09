@@ -7,7 +7,7 @@ import type { Reward } from "../../progress/progress";
 import { XP } from "../../progress/rules";
 import { progressActions, useProgress } from "../../progress/store";
 import { ActivityView } from "./activities/ActivityView";
-import { courseLessonKeys, courses, lessonKey, lessonStatus, type Course, type Lesson } from "./courses";
+import { courseLessonKeys, courses, isLive, lessonKey, lessonNumber, lessonStatus, type Course, type LiveLesson } from "./courses";
 import { LessonComplete } from "./LessonComplete";
 import { LessonHeader } from "./LessonHeader";
 import { VideoSlot } from "./VideoSlot";
@@ -17,7 +17,8 @@ export function LessonPage() {
   const progress = useProgress();
   const course = courses.find((c) => c.id === courseId);
   const lesson = course?.lessons.find((l) => l.id === lessonId);
-  if (!course || !lesson || lessonStatus(course, lesson, progress) === "locked") return <Navigate to="/learn" replace />;
+  // Unknown, locked and coming-soon lessons all go back to the Learn page.
+  if (!course || !lesson || !isLive(lesson) || lessonStatus(course, lesson, progress) === "locked") return <Navigate to="/learn" replace />;
   return <LessonPlayer key={lessonKey(course, lesson)} course={course} lesson={lesson} />;
 }
 
@@ -26,13 +27,13 @@ export interface LabResult {
   summary: string;
 }
 
-function LessonPlayer({ course, lesson }: { course: Course; lesson: Lesson }) {
+function LessonPlayer({ course, lesson }: { course: Course; lesson: LiveLesson }) {
   const progress = useProgress();
   const celebrate = useCelebrate();
   const [result, setResult] = useState<LabResult | null>(null);
   const [watched, setWatched] = useState(false);
   const [finished, setFinished] = useState<{ reward: Reward; firstTime: boolean; result: LabResult } | null>(null);
-  const number = course.lessons.indexOf(lesson) + 1;
+  const number = lessonNumber(course, lesson);
 
   if (finished) return <LessonComplete course={course} lesson={lesson} number={number} {...finished} />;
 

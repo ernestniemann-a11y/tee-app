@@ -1,19 +1,31 @@
 import { useSyncExternalStore } from "react";
+import { liveLessonKeys } from "../features/courses/courses";
 import * as rules from "./progress";
 import { emptyProgress, localDay, parseProgress, type Progress, type Reward, type Update } from "./progress";
 
 const KEY = "tee-progress";
 const listeners = new Set<() => void>();
+/** Progress for removed lessons, or lessons not out yet, is ignored, so it can't count later. */
+const LESSONS = liveLessonKeys();
 
 function read(): Progress {
   try {
-    return parseProgress(localStorage.getItem(KEY));
+    return parseProgress(localStorage.getItem(KEY), LESSONS);
   } catch {
     return emptyProgress; // storage blocked: TEE still works, it just forgets on reload
   }
 }
 
 let state = read();
+save(state); // writes back the cleaned-up copy
+
+function save(p: Progress) {
+  try {
+    if (localStorage.getItem(KEY) !== null) localStorage.setItem(KEY, JSON.stringify(p));
+  } catch {
+    // storage blocked or full
+  }
+}
 
 function set(next: Progress) {
   if (next === state) return;

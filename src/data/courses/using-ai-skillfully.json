@@ -1,0 +1,25 @@
+{
+  "id": "using-ai-skillfully",
+  "title": "Using AI skillfully",
+  "summary": "How to ask AI well and use it for research and schoolwork the right way.",
+  "lessons": [
+    {
+      "id": "prompting-properly",
+      "title": "Prompting properly",
+      "objective": "Write a prompt that gives the AI a role, context, a task and rules.",
+      "status": "soon"
+    },
+    {
+      "id": "ai-for-research",
+      "title": "Using AI properly for research",
+      "objective": "Use AI to find and understand sources, and check them yourself.",
+      "status": "soon"
+    },
+    {
+      "id": "ai-for-school-assignments",
+      "title": "Using AI properly for school assignments",
+      "objective": "Tell the difference between AI helping you learn and AI doing your work.",
+      "status": "soon"
+    }
+  ]
+}

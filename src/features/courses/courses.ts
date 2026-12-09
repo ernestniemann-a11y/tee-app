@@ -1,3 +1,5 @@
+import risksFaultsEthics from "../../data/courses/risks-faults-ethics.json";
+import usingAiSkillfully from "../../data/courses/using-ai-skillfully.json";
 import whatIsAi from "../../data/courses/what-is-ai.json";
 import type { Progress } from "../../progress/progress";
 
@@ -43,15 +45,28 @@ export interface LessonVideo {
   transcript: string[];
 }
 
-export interface Lesson {
+interface LessonBase {
   id: string;
   title: string;
+  /** What the student can do after the lesson, in one sentence. */
+  objective: string;
+}
+/** A lesson students can open. */
+export interface LiveLesson extends LessonBase {
+  status: "live";
   minutes: number;
   /** Leave it out to show "Video coming soon". */
   video?: LessonVideo;
   keyIdeas: { term: string; text: string }[];
   activity: Activity;
 }
+/** A lesson that is planned but not written yet. It shows as "Coming soon". */
+export interface SoonLesson extends LessonBase {
+  status: "soon";
+}
+export type Lesson = LiveLesson | SoonLesson;
+
+/** Students see a course as a "Module". */
 export interface Course {
   id: string;
   title: string;
@@ -59,28 +74,49 @@ export interface Course {
   lessons: Lesson[];
 }
 
-/** Courses in the order they show. Add a new course file here. */
-export const courses = [whatIsAi] as unknown as Course[];
+/** Modules in the order they show. Add a new module file here. */
+export const courses = [whatIsAi, usingAiSkillfully, risksFaultsEthics] as unknown as Course[];
+
+export const isLive = (lesson: Lesson): lesson is LiveLesson => lesson.status === "live";
 
 export const lessonKey = (course: Course, lesson: Lesson) => `${course.id}/${lesson.id}`;
+/** Every lesson in the module, soon ones too, so a module isn't complete while lessons are still coming. */
 export const courseLessonKeys = (course: Course) => course.lessons.map((l) => lessonKey(course, l));
+/** Keys of every lesson that can be opened. Saved progress for anything else is ignored. */
+export const liveLessonKeys = (list = courses) => list.flatMap((c) => c.lessons.filter(isLive).map((l) => lessonKey(c, l)));
 export const lessonPath = (course: Course, lesson: Lesson) => `/learn/${course.id}/${lesson.id}`;
-export const courseMinutes = (course: Course) => course.lessons.reduce((sum, l) => sum + l.minutes, 0);
+export const courseMinutes = (course: Course) => course.lessons.filter(isLive).reduce((sum, l) => sum + l.minutes, 0);
 
-export const doneCount = (course: Course, p: Progress) => courseLessonKeys(course).filter((k) => p.lessonsDone.includes(k)).length;
+/** 1 for the first module. */
+export const moduleNumber = (course: Course, list = courses) => list.indexOf(course) + 1;
+/** Lessons are numbered straight through all modules, starting at 1. */
+export const lessonNumber = (course: Course, lesson: Lesson, list = courses) => {
+  let n = 0;
+  for (const c of list) {
+    if (c === course) return n + c.lessons.indexOf(lesson) + 1;
+    n += c.lessons.length;
+  }
+  return 0;
+};
+export const totalLessons = (list = courses) => list.reduce((sum, c) => sum + c.lessons.length, 0);
+export const soonCount = (list = courses) => list.reduce((sum, c) => sum + c.lessons.filter((l) => !isLive(l)).length, 0);
 
-export type LessonStatus = "done" | "current" | "locked";
+const isDone = (course: Course, lesson: Lesson, p: Progress) => isLive(lesson) && p.lessonsDone.includes(lessonKey(course, lesson));
+export const doneCount = (course: Course, p: Progress) => course.lessons.filter((l) => isDone(course, l, p)).length;
 
-export function lessonStatus(course: Course, lesson: Lesson, p: Progress): LessonStatus {
-  if (p.lessonsDone.includes(lessonKey(course, lesson))) return "done";
-  return course.lessons.find((l) => !p.lessonsDone.includes(lessonKey(course, l))) === lesson ? "current" : "locked";
+export type LessonStatus = "done" | "current" | "locked" | "soon";
+
+/** Where "Continue" goes: the first live lesson not done yet, across all modules. Null when every live lesson is done. */
+export function nextLesson(p: Progress, list = courses): { course: Course; lesson: LiveLesson; number: number } | null {
+  for (const course of list)
+    for (const lesson of course.lessons)
+      if (isLive(lesson) && !isDone(course, lesson, p)) return { course, lesson, number: lessonNumber(course, lesson, list) };
+  return null;
 }
 
-/** Where "Continue" goes: the first unfinished lesson, preferring a course already started. */
-export function nextLesson(p: Progress, list = courses): { course: Course; lesson: Lesson; number: number } | null {
-  const open = list.filter((c) => doneCount(c, p) < c.lessons.length);
-  const course = open.find((c) => doneCount(c, p) > 0) ?? open[0];
-  const index = course ? course.lessons.findIndex((l) => lessonStatus(course, l, p) === "current") : -1;
-  const lesson = course?.lessons[index];
-  return course && lesson ? { course, lesson, number: index + 1 } : null;
+/** Live lessons open one at a time, in order. Soon lessons are skipped. */
+export function lessonStatus(course: Course, lesson: Lesson, p: Progress, list = courses): LessonStatus {
+  if (!isLive(lesson)) return "soon";
+  if (isDone(course, lesson, p)) return "done";
+  return nextLesson(p, list)?.lesson === lesson ? "current" : "locked";
 }

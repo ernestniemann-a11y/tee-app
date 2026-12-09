@@ -5,16 +5,15 @@ import { BADGES } from "../../progress/badges";
 import type { Reward } from "../../progress/progress";
 import { labXp, XP } from "../../progress/rules";
 import { useProgress } from "../../progress/store";
-import { doneCount, lessonPath, lessonStatus, type Course, type Lesson } from "./courses";
+import { doneCount, lessonPath, moduleNumber, nextLesson, soonCount, type Course, type LiveLesson } from "./courses";
 import type { LabResult } from "./LessonPage";
 import { LessonHeader } from "./LessonHeader";
 
-export function LessonComplete({ course, lesson, number, reward, firstTime, result }: { course: Course; lesson: Lesson; number: number; reward: Reward; firstTime: boolean; result: LabResult }) {
+export function LessonComplete({ course, lesson, number, reward, firstTime, result }: { course: Course; lesson: LiveLesson; number: number; reward: Reward; firstTime: boolean; result: LabResult }) {
   const progress = useProgress();
   const done = doneCount(course, progress);
   const total = course.lessons.length;
-  const nextIndex = course.lessons.findIndex((l) => lessonStatus(course, l, progress) === "current");
-  const next = course.lessons[nextIndex];
+  const next = nextLesson(progress);
   const rows: [string, number][] = firstTime
     ? [
         [`Lab: ${lesson.activity.title}, ${result.summary}`, labXp(result.score)],
@@ -65,8 +64,10 @@ export function LessonComplete({ course, lesson, number, reward, firstTime, resu
               </span>
             </Ring>
             <span className="flex flex-col gap-1">
-              <span className="text-[22px] font-bold">{course.title}</span>
-              <span className="text-[17px] text-soft">{done === total ? "Course complete" : `${done} of ${total} lessons done`}</span>
+              <span className="text-[22px] font-bold">
+                Module {moduleNumber(course)}: {course.title}
+              </span>
+              <span className="text-[17px] text-soft">{done === total ? "Module complete" : `${done} of ${total} lessons done`}</span>
             </span>
           </section>
           {reward.badges.map((id, i) => {
@@ -93,18 +94,18 @@ export function LessonComplete({ course, lesson, number, reward, firstTime, resu
             {next ? (
               <>
                 <div>
-                  <p className="text-base font-bold">Up next, lesson {nextIndex + 1}</p>
-                  <h2 className="mt-1 text-[30px] leading-[1.1] font-bold">{next.title}</h2>
-                  <p className="mt-1.5 text-[17px]">Lab: {next.activity.title}</p>
+                  <p className="text-base font-bold">Up next, lesson {next.number}</p>
+                  <h2 className="mt-1 text-[30px] leading-[1.1] font-bold">{next.lesson.title}</h2>
+                  <p className="mt-1.5 text-[17px]">Lab: {next.lesson.activity.title}</p>
                 </div>
-                <Link to={lessonPath(course, next)} className={`${darkButton} min-h-[60px] text-[22px]`}>
+                <Link to={lessonPath(next.course, next.lesson)} className={`${darkButton} min-h-[60px] text-[22px]`}>
                   Next lesson
                 </Link>
               </>
             ) : (
               <>
                 <div>
-                  <p className="text-base font-bold">You finished {course.title}</p>
+                  <p className="text-base font-bold">{soonCount() ? "More lessons are coming soon" : "You finished every lesson"}</p>
                   <h2 className="mt-1 text-[30px] leading-[1.1] font-bold">Put it to work</h2>
                 </div>
                 <Link to="/tools/prompt-maker" className={`${darkButton} min-h-[60px] text-[22px]`}>
