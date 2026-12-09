@@ -14,18 +14,20 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## Blockers
 
-- None right now.
+- **Paused by the user on 2026-12-09.** Do not start lesson 3 or anything else until the user says to carry on.
 - **Still open with the user:** two small readings of the module list (lessons 4 and 5 in module 1; the name "Understanding AI"). Built as set; easy to change in the module data files.
 
 ## Next steps
 
-1. Write the lesson 3 outline ("AI history: how did we get to chatbots?") for the user to check. The Next word lab may fit it.
-2. Merge the Exploration branch when that chat reports it is ready, then update the Home page for it.
+When the user says to carry on:
+
+1. Lesson 3 ("AI history: how did we get to chatbots?"): the outline was shown to the user on 2026-12-09 and is not approved yet. Key ideas offered: early AI followed written rules (ELIZA, 1966); learning from data took over by the 2010s; large language models predict the next word (ChatGPT, 2022). Lab offered: Next word. Ask again before writing it.
+2. Bring `main` into `rebuild` (it now has the Explore page from pull request #5). Expect one clash: `src/features/content.test.ts` is deleted on `rebuild` and edited on `main`. Keep it deleted. Then update the Home page for the new Explore data.
 3. Final join-up (plan phase 4): Home page (it is about 20px too tall at 1366x610), full browser check, then pull request from `rebuild` into `main` on the user's go-ahead.
 
 ## In progress
 
-- **Exploration runs in its own chat** ("Exploration: real listings", started 2026-12-09), in its own worktree, branch `claude/explore-listings-9fa792`, cut from `rebuild`. It owns `src/features/explore/`, `src/data/opportunities.json` and `docs/EXPLORE.md`, and writes `src/features/explore/opportunities.test.ts`. It must not edit `docs/STATE.md`, `docs/PLAN.md`, `src/features/home/HomePage.tsx` or anything under `src/features/courses/` or `src/features/prompt-maker/`. `HomePage.tsx` imports `deadlineLabel`, `opportunities` and `TYPES` from `src/features/explore/opportunities.ts`, so those must keep working. It opens its pull request into `main` when the user says so. Its worktree still has the old `src/features/content.test.ts`; `rebuild` deleted that file, so at merge time keep it deleted.
+- Nothing. Work is paused.
 
 ## Done
 
@@ -37,6 +39,7 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 - **Module structure** (2026-12-09, commit `6271f2f` on `rebuild`): 3 modules, 10 lessons numbered straight through. Lesson 1 is live and unchanged; lessons 2 to 10 are `"status": "soon"` with an `objective` each. Reviewed: 30 tests pass, build passes, Learn and Home checked at 1366x610 with no console errors.
 - **Prompt Maker v2** (2026-12-09, on `rebuild`): built from the mockup the user approved. The student types their exact class and topic, picks one of 10 goals, can add two details, and gets a prompt in five labeled parts (ROLE, CONTEXT, TASK, RULES, CHECK) with a "Why each part helps" toggle and follow-ups. All wording is in `src/data/prompts.json`. Reviewed: 46 tests pass, build passes, fits 1366x610 with no page scroll, no console errors.
 - **Lesson 2, "How AI learns", is written** (2026-12-09, on `rebuild`): the user approved the outline. Key ideas: training data, training, bad examples. Lab: Train a sorter (Bloops are round, Zigs are spiky), 8 minutes, no video yet. Reviewed: 46 tests pass, build passes, lesson page checked at 1366x610.
+- **Exploration is live** (pull request #5, merged into `main` on 2026-12-09, merge commit `5ee6e9a`): the Exploration chat added 13 real Cambridge, MA listings and a reworked Explore page. Its notes are in `docs/EXPLORE.md` on `main`. The pull request holds only Explore files, so the live `/live` has the new Explore page next to the old lessons and the old Prompt Maker. `rebuild` does not have these changes yet.
 - **Lesson 2 video is made** (2026-12-09, on `rebuild`): the user approved the five-line script. One scene per line (empty model and training data, guess, check and adjust, many rounds, bad examples), then a closing card: "A model is only as good as its examples." Same look, pacing and placeholder voice as lesson 1. 1920x1080, 41.6 seconds, 5.9 MB. Checked: it loads and plays in lesson 2 at 1366x610, 46 tests pass, build passes.
 - **QR code** for `https://teeapp.vercel.app`: `teeapp-qr.png` and `teeapp-qr.svg` in the repo root, black on a transparent background. They are not committed.
 
@@ -72,14 +75,15 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 | Branch | Where | Status |
 | --- | --- | --- |
-| `main` | GitHub and local | At `27446a7`. This is what Vercel publishes. |
+| `main` | GitHub and local | At `5ee6e9a` on GitHub (the local copy may be behind; run `git fetch`). This is what Vercel publishes. |
+| `claude/explore-listings-9fa792` | GitHub and its own worktree | Merged as pull request #5. |
 | `lesson-videos` | GitHub and local | Merged as pull request #4. |
 | `lesson-1-video` | Local only | At `93ca32a`. The original video commit. It is checked out in another session's temporary worktree. Pull request #4 replaced it, so don't push it. |
-| `rebuild` | Local only | Made from `main` on 2026-12-09 for the rebuild in `docs/PLAN.md`. Currently checked out. |
+| `rebuild` | GitHub and local | Made from `main` on 2026-12-09 for the rebuild in `docs/PLAN.md`. Currently checked out. |
 | `vercel-hosting` | GitHub and local | Merged as pull request #3. |
 | `ui-v2`, `tee-mvp` | GitHub and local | Merged as pull requests #2 and #1. |
 
-No pull requests are open. #1, #2, #3 and #4 are all merged.
+No pull requests are open. #1 to #5 are all merged. `rebuild` is 11 commits ahead of `main` and 4 behind.
 
 ## Commands and gotchas
 
