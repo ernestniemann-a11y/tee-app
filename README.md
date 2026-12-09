@@ -52,7 +52,7 @@ To publish a lesson, fill in those fields and change its `status` to `"live"`.
 
 **Videos.** Until a lesson has a video, it shows "Video coming soon". To add one, put the MP4 and a poster image in `public/videos/` and add this to that lesson in its module file in `src/data/courses/`:
 `"video": { "src": "./videos/name.mp4", "poster": "./videos/name.jpg", "transcript": ["What the narrator says, one line each."] }`.
-Captions are drawn into the video, and the transcript shows under it. Lesson 1's video is made in `video/what-is-ai/` (see its README).
+Captions are drawn into the video, and the transcript shows under it. Lesson 1's video is made in `video/what-is-ai/` and lesson 2's in `video/how-ai-learns/` (see their READMEs).
 
 **Opportunities.** All the listings are made-up samples. When you add a real one, use its real link and set `"sample": false`. Use `"deadline": null` for rolling.
 

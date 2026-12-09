@@ -49,6 +49,17 @@
       "objective": "Explain how a model learns from examples instead of rules.",
       "status": "live",
       "minutes": 8,
+      "video": {
+        "src": "./videos/how-ai-learns.mp4",
+        "poster": "./videos/how-ai-learns.jpg",
+        "transcript": [
+          "A model starts out knowing nothing. To teach it, you give it training data: thousands of examples, each with the right answer.",
+          "Say you want it to tell cats from dogs. You show it a photo, and it guesses.",
+          "Then it checks the answer. If the guess was wrong, it adjusts itself a tiny bit.",
+          "It does this millions of times. Slowly, it finds the patterns that separate one from the other.",
+          "But it only knows what its examples showed it. Give it wrong or missing examples, and it learns the wrong thing."
+        ]
+      },
       "keyIdeas": [
         { "term": "Training data", "text": "is the set of examples a model learns from. Each example comes with the right answer, like a photo labeled \"cat\"." },
         { "term": "Training", "text": "is practice. The model guesses, checks its guess against the right answer, and adjusts a little. After many rounds it finds the pattern." },
