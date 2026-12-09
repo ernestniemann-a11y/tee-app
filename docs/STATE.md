@@ -19,9 +19,10 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 
 ## Next steps
 
-1. Write the lesson 2 outline (objective, three key ideas, lab idea) for the user to check.
-2. Merge the Exploration branch when that chat reports it is ready, then update the Home page for it.
-3. Final join-up (plan phase 4): Home page (it is about 20px too tall at 1366x610), full browser check, then pull request from `rebuild` into `main` on the user's go-ahead.
+1. Lesson 2 video: get the user's OK on the narration script, then make it in `video/how-ai-learns/` the same way as lesson 1.
+2. Write the lesson 3 outline ("AI history: how did we get to chatbots?") for the user to check. The Next word lab may fit it.
+3. Merge the Exploration branch when that chat reports it is ready, then update the Home page for it.
+4. Final join-up (plan phase 4): Home page (it is about 20px too tall at 1366x610), full browser check, then pull request from `rebuild` into `main` on the user's go-ahead.
 
 ## In progress
 
@@ -36,6 +37,7 @@ Rebuild TEE's content, following `docs/PLAN.md`:
 - **Tests and course data split** (2026-12-09, commit `461d49c` on `rebuild`): one test file per feature, one data file per module in `src/data/courses/`. `src/features/content.test.ts` and `src/data/courses.json` are gone.
 - **Module structure** (2026-12-09, commit `6271f2f` on `rebuild`): 3 modules, 10 lessons numbered straight through. Lesson 1 is live and unchanged; lessons 2 to 10 are `"status": "soon"` with an `objective` each. Reviewed: 30 tests pass, build passes, Learn and Home checked at 1366x610 with no console errors.
 - **Prompt Maker v2** (2026-12-09, on `rebuild`): built from the mockup the user approved. The student types their exact class and topic, picks one of 10 goals, can add two details, and gets a prompt in five labeled parts (ROLE, CONTEXT, TASK, RULES, CHECK) with a "Why each part helps" toggle and follow-ups. All wording is in `src/data/prompts.json`. Reviewed: 46 tests pass, build passes, fits 1366x610 with no page scroll, no console errors.
+- **Lesson 2, "How AI learns", is written** (2026-12-09, on `rebuild`): the user approved the outline. Key ideas: training data, training, bad examples. Lab: Train a sorter (Bloops are round, Zigs are spiky), 8 minutes, no video yet. Reviewed: 46 tests pass, build passes, lesson page checked at 1366x610.
 - **QR code** for `https://teeapp.vercel.app`: `teeapp-qr.png` and `teeapp-qr.svg` in the repo root, black on a transparent background. They are not committed.
 
 ## Decisions and why
@@ -95,6 +97,9 @@ No pull requests are open. #1, #2, #3 and #4 are all merged.
 
 - Other sessions' worktrees live under `.claude/worktrees/`. `vite.config.ts` tells vitest to skip `.claude/**`.
 - **To publish a lesson:** in its module file under `src/data/courses/`, change `"status": "soon"` to `"live"` and add `minutes`, three `keyIdeas` and an `activity`. `README.md` has the details.
+- Train a sorter lab: the toy model goes with the label it saw most for each shape, and there are 3 examples per shape, so a student needs 2 wrong labels on one shape to see mistakes. The intro says "a few wrong labels" for that reason.
+- A lesson link opens only when the lessons before it are done. To look at a later lesson in a fresh browser, finish the earlier ones first or set `tee-progress` in local storage.
+- Port 4173 may be taken by another session's preview; the preview then starts on the next free port.
 - Known Prompt Maker edge cases: "Psychology" and "Greek Mythology" do not get their best family (general and Language). Fix by adding keywords in `src/data/prompts.json`.
 - Subagent worktrees appear under `.claude/worktrees/agent-*`. The Agent tool cut one from `main`, not from the checked-out branch, so tell a worktree subagent to reset to the wanted branch first. After its commit is cherry-picked, remove the worktree and its branch.
 - **Home is about 20px taller than 610px** at 1366 wide (page height 631), on the live site too. It was like this before the rebuild. Fix it in the final join-up.
