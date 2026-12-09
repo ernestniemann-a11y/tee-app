@@ -84,6 +84,7 @@
       "id": "history",
       "label": "History",
       "keywords": ["history", "histories", "government", "gov", "civics", "econ*", "geography", "social studies", "political science", "world cultures"],
+      "beats": ["language"],
       "rule": "Give dates, people and causes. Tell me when historians disagree, and never invent a source."
     },
     {

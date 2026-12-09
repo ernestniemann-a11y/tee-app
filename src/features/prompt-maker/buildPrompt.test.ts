@@ -92,4 +92,12 @@ describe("matchFamily", () => {
     it(`matches ${id}`, () => {
       for (const cls of classes) expect([cls, matchFamily(cls).id]).toEqual([cls, id]);
     });
+  it("lets history win over a place or language in the name", () => {
+    for (const cls of ["Latin American History", "Chinese History", "Russian History", "AP European History"])
+      expect([cls, matchFamily(cls).id]).toEqual([cls, "history"]);
+  });
+  it("still matches language classes", () => {
+    for (const cls of ["Spanish 3", "AP Spanish Literature", "AP Spanish Language and Culture", "Latin", "French"])
+      expect([cls, matchFamily(cls).id]).toEqual([cls, "language"]);
+  });
 });

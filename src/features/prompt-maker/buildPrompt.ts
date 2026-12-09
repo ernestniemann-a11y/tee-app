@@ -32,16 +32,21 @@ function findKeyword(tokens: string[], keyword: string): number {
 
 /**
  * Picks the subject family for a typed class. The keyword that shows up first wins, and on a tie the
- * longer one ("language arts" beats "language"). With no match it's the general family.
+ * longer one ("language arts" beats "language"). A family's `beats` list overrides that: if it matches
+ * anywhere, it wins over those families ("Latin American History" is History, not Language).
+ * With no match it's the general family.
  */
 export function matchFamily(className: string): Family {
   const tokens = words(className);
+  const beats = (a: Family, b: Family) => ((a as { beats?: string[] }).beats ?? []).includes(b.id);
   let best: { family: Family; at: number; size: number } | undefined;
   for (const family of families)
     for (const keyword of family.keywords) {
       const at = findKeyword(tokens, keyword);
       const size = words(keyword).length;
-      if (at >= 0 && (!best || at < best.at || (at === best.at && size > best.size))) best = { family, at, size };
+      if (at < 0) continue;
+      if (!best || beats(family, best.family) || (!beats(best.family, family) && (at < best.at || (at === best.at && size > best.size))))
+        best = { family, at, size };
     }
   return best?.family ?? general;
 }

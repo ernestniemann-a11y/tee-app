@@ -2,7 +2,7 @@
 
 TEE (Technology Education Exploration) is a website that gets high schoolers to spend time learning AI.
 
-- **T, Technology:** Tools, starting with Prompt Maker, which builds a study prompt in 3 steps.
+- **T, Technology:** Tools, starting with Prompt Maker. The student types their exact class and topic, picks one of 10 goals, can add two optional details, and gets a study prompt in five labeled parts.
 - **E, Education:** AI lessons. Each one is a video, three key ideas, and one hands-on lab, with XP, levels, badges and streaks.
 - **E, Exploration:** jobs, volunteering and internships.
 
@@ -32,12 +32,14 @@ You don't need to touch code for these:
 
 | To change | Edit |
 | --- | --- |
-| Subjects, goals, prompt wording and example topics | `src/data/prompts.json` |
+| Prompt Maker goals, subject families, keywords and wording | `src/data/prompts.json` |
 | The Tools page | `src/data/tools.json` |
 | Modules, lessons, key ideas and labs | `src/data/courses/` (one file per module) |
 | Opportunities | `src/data/opportunities.json` |
 
 Run `npm test` after editing. It catches mistakes like a missing answer.
+
+**Prompt Maker.** Everything it says is in `src/data/prompts.json`: the 10 goals, the subject families with their keywords, and all the wording. A class gets a family's rules when one of its keywords is in the class name, and a keyword ending in `*` matches the start of a word (`bio*` matches Biology). To add a subject, add a keyword to a family or add a new family.
 
 **Lessons.** The lessons are split into 3 modules, one file each in `src/data/courses/` (the code calls a module a "course"). The order of the modules is set in `src/features/courses/courses.ts`. Lessons are numbered 1 to 10 straight through all modules. Don't change a module or lesson `id`, because saved progress uses it.
 
