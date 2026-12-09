@@ -9,6 +9,7 @@ import {
   findOpportunities,
   isOpen,
   type Opportunity,
+  TYPE_LABEL,
   TYPES,
 } from "./opportunities";
 
@@ -86,10 +87,16 @@ describe("opportunity logic", () => {
     expect(checkedLabel("2026-12-09")).toBe("Dec 9, 2026");
   });
 
-  it("shows the date, else the source's words, else a plain fallback", () => {
-    expect(deadlineText(list[1]!)).toBe("Mar 15");
+  it("shows the source's words, else the apply-by date, else a plain fallback", () => {
+    expect(deadlineText(list[1]!)).toBe("Apply by Mar 15");
     expect(deadlineText(list[0]!)).toBe("Rolling");
+    expect(deadlineText({ ...list[1]!, deadlineNote: "Events until Jan 30" })).toBe("Events until Jan 30");
     expect(deadlineText(list[3]!)).toBe("No deadline listed");
+  });
+
+  it("has a plain label for every type", () => {
+    for (const t of TYPES) expect(filled(TYPE_LABEL[t]), t).toBe(true);
+    expect(Object.keys(TYPE_LABEL).sort()).toEqual([...TYPES].sort());
   });
 
   it("works on an empty list", () => {

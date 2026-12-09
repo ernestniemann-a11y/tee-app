@@ -28,7 +28,7 @@ Each listing in `src/data/opportunities.json` looks like this:
 | `type` | Yes | `Career`, `Volunteering` or `Internship`. |
 | `description` | Yes | One or two plain sentences, at most 240 characters. |
 | `deadline` | Yes | A date like `2027-03-15`, or `null` when the source gives no fixed date. |
-| `deadlineNote` | No | Short words from the source when there is no fixed date, like "Rolling". |
+| `deadlineNote` | No | Short words based on the source, like "Year-round". When it is set, the row shows it instead of "Apply by" and the date. |
 | `grades` | No | Who can apply, as the source says it. |
 | `pay` | No | Paid, unpaid or the amount, as the source says it. |
 | `location` | No | Where it happens, as the source says it. |
@@ -119,6 +119,28 @@ All 13 were added on 2026-12-09. The lead opened each listing's own page that da
 | CRLS in-school volunteering (mentoring, student guides, peer tutoring) | The only list found was last updated in February 2024. |
 | STEM Opportunities Open House | It is on 2026-12-10 and has no page of its own. |
 | Green Cambridge Canopy Crew, Food for Free, Cambridge Health Alliance youth programs | Closed or paused. |
+
+## UI clean-up (2026-12-09)
+
+The user asked for the UI to be easier to navigate, with less friction and less visual noise, using the written guide in the public repo `erkamyaman/unslop-anything`. The lead read the guide and applied it by hand to the Explore page only. The repo's scripts and installer were not run. The other pages and `src/components/` belong to the main chat.
+
+The site's look was kept: same colors, font, panels and the yellow "lamp" style for the open row. What changed:
+
+| Change | Why |
+| --- | --- |
+| On phones and tablets the type filter is one short row of buttons | The tall filter panel pushed the first listing far down the screen. |
+| Each row shows who can apply (on wide screens) and "Apply by Jan 20" | Students can rule a listing in or out without opening it. A bare date did not say what it meant. |
+| The "Int / Job / Vol" squares are gone | They repeated the type, and "Job" was wrong for events and help centers. |
+| Types read "Jobs and careers", "Volunteering", "Internships" (`TYPE_LABEL`) | Clearer than "Career" and "Internship". The data values did not change. |
+| Facts are a labelled list: "Who can apply", "Pay", "Where" | Unlabelled pills made the reader guess what each one meant. |
+| "Learn more" is now "Open the official page", with a new-tab icon | The button says where it goes. |
+| No row is open when the page loads; each row has an arrow | More listings fit on the screen, and the arrow shows a row opens. |
+| The type filter and search word are in the web address (`#/explore?type=Internship&q=lab`) | The Back button works and a filtered list can be shared. |
+| While filtering, the page shows "4 of 13 listings" and a Clear button | Feedback, and one click to get back to everything. |
+| A line under the title: "For high schoolers in Cambridge, MA." | It is true of every listing, and tells visitors from elsewhere straight away. Change it if listings from other places are added. |
+| `deadlineNote` now wins over the date in the row | The MIT Museum listing's date is an event date, so it shows "Events until Jan 30" and still hides after that day. |
+
+Checked in the browser at 375, 768, 1366x610 and 1920 wide: no sideways scrolling, every button at least 44px tall. Not checked: screen reader output, 200% zoom, and speed.
 
 ## Check again
 

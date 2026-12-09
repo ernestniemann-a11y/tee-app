@@ -4,6 +4,9 @@ import { localDay } from "../../progress/progress";
 export const TYPES = ["Career", "Volunteering", "Internship"] as const;
 export type OpportunityType = (typeof TYPES)[number];
 
+/** The words people see for each type. The data keeps the short values. */
+export const TYPE_LABEL: Record<OpportunityType, string> = { Career: "Jobs and careers", Volunteering: "Volunteering", Internship: "Internships" };
+
 export interface Opportunity {
   /** kebab-case, unique. */
   id: string;
@@ -43,10 +46,11 @@ export function deadlineLabel(deadline: string | null): string {
   return utcDate(deadline, { month: "short", day: "numeric" });
 }
 
-/** What a row shows for the deadline: the date, else the source's own words, else a plain fallback. */
+/** What a row shows for the deadline: the source's own words, else the apply-by date, else a plain fallback. */
 export function deadlineText(o: Opportunity): string {
-  if (o.deadline) return deadlineLabel(o.deadline);
-  return o.deadlineNote ?? "No deadline listed";
+  if (o.deadlineNote) return o.deadlineNote;
+  if (o.deadline) return `Apply by ${deadlineLabel(o.deadline)}`;
+  return "No deadline listed";
 }
 
 /** "2026-12-09" becomes "Dec 9, 2026". */
@@ -56,12 +60,10 @@ export function findOpportunities(list: Opportunity[], type: OpportunityType | "
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return list.filter((o) => {
     if (type !== "All" && o.type !== type) return false;
-    const text = [o.title, o.org, o.type, o.description, o.grades, o.pay, o.location].filter(Boolean).join(" ").toLowerCase();
+    const text = [o.title, o.org, o.type, TYPE_LABEL[o.type], o.description, o.grades, o.pay, o.location].filter(Boolean).join(" ").toLowerCase();
     return words.every((w) => text.includes(w));
   });
 }
 
 /** Soonest deadline first. Ones with no fixed date go last. */
 export const byDeadline = (a: Opportunity, b: Opportunity) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999");
-
-export const SHORT: Record<OpportunityType, string> = { Career: "Job", Volunteering: "Vol", Internship: "Int" };
