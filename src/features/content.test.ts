@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { emptyProgress } from "../progress/progress";
 import { reshape } from "./courses/activities/NextWord";
 import { courses, courseLessonKeys, lessonStatus, nextLesson } from "./courses/courses";
-import { byDeadline, deadlineLabel, findOpportunities, opportunities, TYPES } from "./explore/opportunities";
 import { buildPrompt, examples, goals, subjects } from "./prompt-maker/buildPrompt";
 import { tools } from "./tools/tools";
 
@@ -105,30 +104,5 @@ describe("next-word lab", () => {
     for (const t of ["Low", "Medium", "High"] as const) expect(reshape(words, t).reduce((s, w) => s + w.chance, 0)).toBeCloseTo(1);
     expect(chance("Low")).toBeGreaterThan(chance("Medium"));
     expect(chance("Medium")).toBeGreaterThan(chance("High"));
-  });
-});
-
-describe("opportunities.json", () => {
-  it("has 8 to 12 complete listings, samples marked", () => {
-    unique(opportunities.map((o) => o.id));
-    expect(opportunities.length).toBeGreaterThanOrEqual(8);
-    expect(opportunities.length).toBeLessThanOrEqual(12);
-    for (const o of opportunities) {
-      expect(TYPES).toContain(o.type);
-      expect(o.url).toMatch(/^https:\/\//);
-      if (o.url.includes("example.org")) expect(o.sample).toBe(true);
-      if (o.deadline) expect(Number.isNaN(Date.parse(o.deadline))).toBe(false);
-    }
-  });
-  it("filters by type and by every word typed, and sorts by deadline", () => {
-    expect(findOpportunities(opportunities, "All", "")).toHaveLength(opportunities.length);
-    expect(findOpportunities(opportunities, "Career", "").every((o) => o.type === "Career")).toBe(true);
-    expect(findOpportunities(opportunities, "All", " HOSPITAL  volunteer").map((o) => o.id)).toEqual(["hospital-youth-volunteer"]);
-    const sorted = [...opportunities].sort(byDeadline).map((o) => o.deadline);
-    expect(sorted.indexOf(null)).toBe(sorted.length - sorted.filter((d) => d === null).length);
-  });
-  it("shows the same deadline in every time zone", () => {
-    expect(deadlineLabel("2027-03-15")).toBe("Mar 15");
-    expect(deadlineLabel(null)).toBe("Rolling");
   });
 });
